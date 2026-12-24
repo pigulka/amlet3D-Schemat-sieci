@@ -1,0 +1,27 @@
+# amlet3D Schemat Sieci (0.1 beta)
+
+Program w jednym pliku HTML do rysowania schematów sieci domowej i zakładowej.
+
+![Podgląd](podglad.jpg)
+
+## Uruchomienie
+
+Pobierz `index.html` i otwórz go w Chrome albo Edge. Nie wymaga instalacji ani internetu.
+
+## Możliwości
+
+- Przeciągnij i połóż, edycja po dwukliku
+- Urządzenia sieciowe, komputery, kamery, czujki, IoT, telekomunikacja (PDH, SDH, radiolinia)
+- Ethernet, światłowód, RS-232, RS-485, Wi-Fi, E1, STM-1 i inne łącza, ze strzałkami kierunku
+- Zestawienie urządzeń i połączeń, eksport PNG, CSV, druk / PDF
+- Wygląd jasny i neonowy, animowany pokaz
+
+## Dane
+
+- Program niczego nie zbiera i nie wysyła.
+- Plik `.schemat` jest szyfrowany hasłem (AES-256-GCM, PBKDF2-SHA256). Zapomnianego hasła nie da się odzyskać.
+- Eksporty PNG, CSV i PDF **nie są** szyfrowane.
+
+## Beta
+
+To wczesna wersja. Zachowaj kopie ważnych schematów. Błędy i pomysły zgłaszaj w zakładce Issues.
