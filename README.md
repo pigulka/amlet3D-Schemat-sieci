@@ -17,6 +17,7 @@ Program w jednym pliku HTML do rysowania schematów sieci domowej i zakładowej.
 - Ethernet, światłowód, RS-232, RS-485, Wi-Fi, E1, STM-1 i inne łącza, ze strzałkami kierunku
 - Zestawienie urządzeń i połączeń, eksport PNG, CSV, druk / PDF
 - Wydruk techniczny: czarno-biały schemat z tabelką rysunkową i zestawieniami, A4 lub A3
+- Urządzenia zasilające: zasilacz, przetwornica, UPS, akumulatory, rozdzielnia, agregat
 - Wygląd jasny i neonowy, animowany pokaz
 
 ## Dane

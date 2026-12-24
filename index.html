@@ -141,6 +141,13 @@ const c=(cx,cy,rad,f=FILL)=>['circle',{cx,cy,r:rad,fill:f,stroke:INK,'stroke-wid
 const p=(d,f='none',s=INK,w=2)=>['path',{d,fill:f,stroke:s,'stroke-width':w,'stroke-linecap':'round','stroke-linejoin':'round'}];
 const dots=(y,xs,f='#16a34a')=>xs.map(x=>['circle',{cx:x,cy:y,r:2.2,fill:f}]);
 const ICONS={
+ psu:[r(10,16,60,34,FILL,3),p('M16 30Q20 22 24 30T32 30','none'),p('M38 16V50'),p('M47 27H63M47 35H51M54 35H58M60 35H63','none'),...dots(44,[64],'#16a34a')],
+ inverter:[r(12,8,56,48,FILL,4),p('M12 56L68 8'),p('M20 20H38M20 26H38'),p('M42 45Q47 36 52 45T62 45','none')],
+ ups:[r(18,4,44,56,FILL,4),r(26,11,28,13,SCR,2),p('M43 29L33 42H40L37 53L48 38H41Z','#facc15','#a16207'),...dots(17,[31,37],'#4ade80')],
+ battery:[r(19,9,10,7,'#dc2626',1),r(51,9,10,7,'#475569',1),r(8,16,64,40,FILL,4),p('M18 36H30M24 30V42M50 36H62','none')],
+ batbank:[...[4,30,56].flatMap(x=>[r(x+3,13,6,6,'#dc2626',1),r(x+12,13,6,6,'#475569',1),r(x,19,21,34,FILL,3),p(`M${x+5} 33H${x+15}M${x+10} 28V38`,'none')]),p('M10 13V6H68V13M36 13V6M42 13V6','none')],
+ switchboard:[r(10,4,60,56,FILL,2),p('M40 4V60','none'),...[17,27,46,56].map(x=>r(x,12,7,15,'#475569',1)),p('M22 36L13 50H20L17 58L29 45H21Z','#facc15','#a16207'),...dots(48,[50,60],'#16a34a')],
+ genset:[r(6,16,68,36,FILL,6),c(28,34,13,'#fff'),p('M20 38Q24 28 28 34T36 30','none'),p('M48 26H66M48 33H66M48 40H66M58 16V8H68'),r(14,52,10,6,'#475569',1),r(56,52,10,6,'#475569',1)],
  router:[r(8,32,64,20),...dots(42,[18,27,36]),p('M48 42H64M59 37L64 42L59 47')],
  switch:[r(4,28,72,24),...[10,22,34,46,58].map(x=>r(x,35,8,9,'#475569',1)),...dots(47.5,[70],'#16a34a')],
  ap:[['ellipse',{cx:40,cy:42,rx:26,ry:11,fill:FILL,stroke:INK,'stroke-width':2}],...dots(42,[40])],
@@ -195,11 +202,13 @@ const LIB=[
  ['Sieć',[['Router','router'],['Router Wi‑Fi','router',['wifi']],['Router GSM/LTE','router',['gsm']],['Router Wi‑Fi+GSM+BT','router',['wifi','gsm','bt']],['Switch','switch'],['Punkt dostępowy','ap',['wifi']],['Modem','modem'],['Firewall','firewall'],['Radiolinia','radiolink'],['Internet','cloud']]],
  ['Komputery i multimedia',[['PC','pc'],['Stacja robocza','workstation'],['Laptop','laptop',['wifi']],['Serwer','server'],['NAS','nas'],['Drukarka','printer'],['Drukarka 3D','printer3d',['wifi']],['Komórka','phone',['wifi','gsm','bt']],['Tablet','tablet',['wifi']],['TV','tv',['wifi']],['Konsola','console'],['Głośnik','speaker',['wifi','bt']]]],
  ['Zakład / telekom',[['Konwerter RS/Ethernet','converter'],['Krotnica PDH','pdh'],['Krotnica SDH','sdh'],['Sterownik PLC','plc']]],
+ ['Zasilanie',[['Zasilacz','psu'],['Przetwornica','inverter'],['UPS','ups'],['Akumulator','battery'],['Bateria akumulatorów','batbank'],['Rozdzielnia','switchboard'],['Agregat prądotwórczy','genset']]],
  ['Dom inteligentny',[['Domofon','intercom'],['Odkurzacz','vacuum',['wifi']],['Lodówka','fridge',['wifi']],['Pralka','washer',['wifi']],['Wieża audio','hifi',['bt']],['Głośniki','speakers',['bt']],['Radio','radio',['wifi']],['Rzutnik','projector',['wifi']]]],
  ['Kamery, czujki, alarm',[['Kamera','camera'],['Kamera Wi‑Fi','camera',['wifi']],['Kamera kopułkowa','dome'],['Wideodomofon','doorbell',['wifi']],['Czujka ruchu','motion'],['Czujka dymu','smoke'],['Kontaktron','contact'],['Centrala alarmowa','panel'],['Syrena','siren']]],
  ['Czujniki i IoT',[['Domoticz / automatyka','hub',['wifi']],['Czujnik temp.','sensor'],['Czujnik zalania','flood'],['Gniazdko smart','plug',['wifi']],['Żarówka smart','bulb',['wifi']],['Urządzenie IoT','iot',['wifi']],['Inne urządzenie','device']]],
  ['Opisy',[['Strefa / pokój','zone'],['Notatka','note']]]
 ];
+const POWER=['psu','inverter','ups','battery','batbank','switchboard','genset'];
 const RADIOS={wifi:['Wi‑Fi','#2563eb'],gsm:['GSM','#d97706'],bt:['BT','#4f46e5'],zigbee:['Zigbee','#dc2626'],rf:['433/868','#0d9488']};
 const TYPES={eth:['Ethernet (LAN)','#2563eb','',2.5],wifi:['Wi‑Fi','#0891b2','7 5',2.5],gsm:['GSM/LTE','#d97706','2 6',3],bt:['Bluetooth','#4f46e5','2 5',2.5],radio:['Radio (Zigbee / 433)','#0d9488','9 4 2 4',2.5],rs232:['RS‑232','#78716c','',2],rs485:['RS‑485','#a16207','8 3',2],e1:['E1 (2 Mb/s)','#059669','',2.5],stm:['STM‑1 (SDH)','#9f1239','',5],mw:['Radiolinia','#be185d','14 5 3 5',3],fiber:['Światłowód','#ea580c','',4],coax:['Koncentryk','#111827','',3],usb:['USB','#7c3aed','',2.5],wire:['Przewód (alarm/czujki)','#dc2626','',1.8],power:['Zasilanie','#65a30d','12 4',2.5],other:['Inne','#64748b','',2]};
 
@@ -387,7 +396,7 @@ board.onpointerup=board.onpointercancel=e=>{
   const to=g&&node(g.dataset.id);
   if(to&&to.id!==d.from&&to.icon!=='zone'){
    const a=node(d.from),base=n=>n.icon==='router'||n.icon==='ap',[end,other]=base(a)?[to,a]:[a,to],wireless=['wifi','bt'].find(x=>end.radios.includes(x)&&other.radios.includes(x));
-   const l={id:uid(),a:d.from,b:to.id,type:cable||(a.icon==='radiolink'&&to.icon==='radiolink'?'mw':wireless||'eth'),dir:'none',label:'',pa:'',pb:'',desc:'',pts:[]};
+   const l={id:uid(),a:d.from,b:to.id,type:cable||([a.icon,to.icon].some(i=>POWER.includes(i))?'power':a.icon==='radiolink'&&to.icon==='radiolink'?'mw':wireless||'eth'),dir:'none',label:'',pa:'',pb:'',desc:'',pts:[]};
    edit(()=>{doc.links.push(l);sel=l.id})}
   return render();
  }
