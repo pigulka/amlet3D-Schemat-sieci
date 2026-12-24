@@ -1,8 +1,12 @@
-# amlet3D Schemat Sieci (0.5 beta)
+# amlet3D Schemat Sieci (0.6 beta)
 
 Program w jednym pliku HTML do rysowania schematów sieci domowej i zakładowej.
 
 ![Podgląd](podglad.jpg)
+
+## Co nowego w 0.6 beta
+
+- Powrót do projektu: opcja „pamiętaj projekt” i przycisk „Wróć do projektu”
 
 ## Co nowego w 0.5 beta
 
@@ -45,11 +49,13 @@ Program w jednym pliku HTML do rysowania schematów sieci domowej i zakładowej.
 - Widok palety: duże ikony, miniatury albo lista, zwijane kategorie
 - Rozciągany lewy panel
 - Przycisk „Zakończ” z pytaniem o zapis, zapamiętywanie ustawień widoku
+- Powrót do projektu z zaszyfrowanej kopii roboczej (na życzenie)
 - Wygląd jasny i neonowy, animowany pokaz
 
 ## Dane
 
 - Program niczego nie zbiera i nie wysyła.
+- Po zaznaczeniu „pamiętaj projekt” (domyślnie wyłączone) zaszyfrowana kopia jednego projektu zostaje w przeglądarce na Twoim komputerze. Wyczyszczenie danych przeglądarki ją usuwa, więc ważne schematy zapisuj do pliku.
 - Plik `.schemat` jest szyfrowany hasłem (AES-256-GCM, PBKDF2-SHA256). Zapomnianego hasła nie da się odzyskać.
 - Eksporty PNG, CSV i PDF **nie są** szyfrowane.
 
