@@ -1,8 +1,13 @@
-# amlet3D Schemat Sieci (0.13 beta)
+# amlet3D Schemat Sieci (0.14 beta)
 
 Program w jednym pliku HTML do rysowania schematów sieci domowej i zakładowej.
 
 ![Podgląd](podglad.jpg)
+
+## Co nowego w 0.14 beta
+
+- Zakładka „Kreator sieci”: dom, biuro, zakład albo monitoring
+- Gotowy schemat z adresami, numerami portów i opcjonalnie VLAN
 
 ## Co nowego w 0.13 beta
 
@@ -96,6 +101,7 @@ Program w jednym pliku HTML do rysowania schematów sieci domowej i zakładowej.
 - Kolorowe oznaczenia VLAN z legendą
 - Lista portów i śledzenie połączeń
 - Konwertery transmisji oraz kopiuj i wklej
+- Kreator sieci, który rysuje schemat na podstawie odpowiedzi
 - Wygląd jasny i neonowy, animowany pokaz
 
 ## Dane
