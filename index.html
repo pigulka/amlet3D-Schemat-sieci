@@ -114,6 +114,7 @@ header i{width:1px;align-self:stretch;background:#475569;margin:2px 3px}
 <button id="bList">Zestawienie</button>
 <i></i><button id="bPng">PNG</button>
 <button id="bPrint">Drukuj / PDF</button>
+<button id="bTech">Wydruk techniczny</button>
 <label><input type="checkbox" id="showIp" checked> pokaż IP</label>
 <span id="state"></span>
 </header>
@@ -619,11 +620,74 @@ function stopShow(){
 }
 addEventListener('resize',()=>{if(show){stopShow();startShow()}});
 
+/* ---------- wydruk techniczny: czarno-biały, z tabelką rysunkową ---------- */
+const TECH={eth:['ETH','',1.5],fiber:['FO','',3.5],rs232:['RS232','8 3',1.5],rs485:['RS485','8 3 2 3',1.5],wifi:['WIFI','4 4',1.5],gsm:['GSM','1.5 5',2.5],bt:['BT','1.5 4',1.5],radio:['RF','10 3 2 3 2 3',1.5],mw:['RL','14 5 3 5',2.5],e1:['E1','16 4',2],stm:['STM1','',5],coax:['KOAX','18 3 4 3',2.5],usb:['USB','6 2',2.5],wire:['PRZ','',.8],power:['ZAS','12 4',2.5],other:['INNE','2 2',1]};
+let techStyle=null;
+const gray=v=>{const m=/^#([0-9a-f]{6})$/i.exec(v||'');if(!m)return v;const c=parseInt(m[1],16),g=Math.round(.299*(c>>16)+.587*(c>>8&255)+.114*(c&255));return'#'+g.toString(16).padStart(2,'0').repeat(3)};
+function techDiagram(){
+ const was=sel;sel=null;render();const b=bounds();
+ const s=el('svg',{viewBox:`${b.x} ${b.y} ${b.w} ${b.h}`});
+ for(const id of['zones','links','devs'])s.append($(id).cloneNode(true));
+ sel=was;render();
+ s.querySelectorAll('[data-ui]').forEach(x=>x.remove());
+ s.querySelectorAll('*').forEach(x=>{x.removeAttribute('style');for(const a of['fill','stroke'])if(x.hasAttribute(a))x.setAttribute(a,gray(x.getAttribute(a)))});
+ [...s.querySelector('#links').children].forEach((g,i)=>{const l=doc.links[i],[code,dash,w]=TECH[l.type]||TECH.other;
+  for(const c of g.children){
+   if(c.tagName==='path'){c.setAttribute('stroke','#000');c.setAttribute('stroke-width',w);c.setAttribute('stroke-dasharray',dash)}
+   else if(c.tagName==='polygon')c.setAttribute('fill','#000');else if(c.tagName==='text')c.setAttribute('fill','#000')}
+  const P=points(l),n=P.length;P[0]=edge(P[0],P[1],true);P[n-1]=edge(P[n-1],P[n-2],true);
+  let k=0,best=0;for(let j=0;j<n-1;j++){const len=Math.hypot(P[j+1].x-P[j].x,P[j+1].y-P[j].y);if(len>best){best=len;k=j}}
+  const x=(P[k].x+P[k+1].x)/2,y=(P[k].y+P[k+1].y)/2,bw=code.length*5.5+6;
+  el('rect',{x:x-bw/2,y:y-5,width:bw,height:10,fill:'#fff',stroke:'#000','stroke-width':.6},g);
+  el('text',{x,y:y+3,'text-anchor':'middle','font-size':8,fill:'#000','font-family':'Segoe UI,sans-serif'},g,code)});
+ s.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));
+ return s;
+}
+function techSheet(t){
+ const[W,H]=t.paper==='A3'?[404,280]:[281,193],tb=130,th=30,bx=W-tb-.5,by=H-th-.5;
+ const s=el('svg',{viewBox:`0 0 ${W} ${H}`,width:W+'mm',height:H+'mm',class:'sheet'});
+ const txt=(x,y,v,size,o={})=>el('text',Object.assign({x,y,'font-size':size,fill:'#000','font-family':'Segoe UI,Arial,sans-serif'},o),s,v);
+ const box=(x,y,w,h,sw=.35)=>el('rect',{x,y,width:w,height:h,fill:'none',stroke:'#000','stroke-width':sw},s);
+ box(.5,.5,W-1,H-1,.7);
+ const d=techDiagram();for(const[k,v]of Object.entries({x:4,y:4,width:W-8,height:by-7,preserveAspectRatio:'xMidYMid meet'}))d.setAttribute(k,v);s.append(d);
+ box(bx,by,tb,th,.7);
+ const cell=(x,y,w,h,name,value,size=3.6)=>{box(bx+x,by+y,w,h);txt(bx+x+1.2,by+y+2.8,name,2.1);const e=txt(bx+x+1.2,by+y+h-2,value,size);if(e.getComputedTextLength?.()>w-2.4){e.setAttribute('textLength',w-2.4);e.setAttribute('lengthAdjust','spacingAndGlyphs')}};
+ document.body.append(s);/* na chwilę w dokumencie, aby zmierzyć napisy */
+ cell(0,0,tb,11,'Nazwa rysunku',t.title,4.6);
+ cell(0,11,90,10,'Obiekt',t.object);cell(90,11,40,10,'Nr rysunku',t.number);
+ cell(0,21,55,9,'Opracował',t.author,3.2);cell(55,21,35,9,'Data',t.date,3.2);cell(90,21,18,9,'Rewizja',t.rev,3.2);cell(108,21,22,9,'Format',t.paper,3.2);
+ [...new Set(doc.links.map(l=>l.type))].forEach((k,i)=>{const[code,dash,w]=TECH[k]||TECH.other,cols=Math.max(1,Math.floor((bx-4)/44)),x=4+(i%cols)*44,y=by+5+Math.floor(i/cols)*4.2;
+  el('path',{d:`M${x} ${y}h10`,stroke:'#000','stroke-width':w*.3,'stroke-dasharray':dash.split(' ').filter(Boolean).map(v=>v*.35).join(' '),fill:'none'},s);
+  txt(x+12,y+1,`${code} – ${TYPES[k][0]}`,2.4)});
+ s.remove();return s;
+}
+function techTables(t){
+ const[dev,con]=tables(),pick=(rows,cols)=>rows.map((r,i)=>[i||'Lp.',...cols.map(c=>r[c])]);
+ const mk=rows=>h('table',{},h('thead',{},h('tr',{},...rows[0].map(v=>h('th',{textContent:v})))),h('tbody',{},...rows.slice(1).map(r=>h('tr',{},...r.map(v=>h('td',{textContent:v||''}))))));
+ return h('div',{className:'techList'},h('p',{textContent:[t.title,t.object,t.number,'rew. '+t.rev,t.date].filter(Boolean).join('  ·  ')}),
+  h('h3',{textContent:'Zestawienie urządzeń'}),mk(pick(dev,[0,1,2,3,4,5,6,8])),h('h3',{textContent:'Zestawienie połączeń'}),mk(pick(con,[0,1,2,3,4,5,6])));
+}
+async function techPrint(){
+ if(!doc.nodes.length)return info('Wydruk techniczny','Plansza jest pusta. Najpierw dodaj urządzenia.');
+ const now=new Date(),today=[now.getDate(),now.getMonth()+1].map(v=>String(v).padStart(2,'0')).join('.')+'.'+now.getFullYear();
+ const t=Object.assign({title:'Schemat sieci',object:'',number:'',author:'',rev:'A',date:today,paper:'A4'},doc.tech);
+ const f=fields([['title','Nazwa rysunku'],['object','Obiekt'],['number','Nr rysunku'],['author','Opracował'],['date','Data'],['rev','Rewizja'],['paper','Format',[['A4','A4 poziomo'],['A3','A3 poziomo']]]],t);
+ const body=h('div',{},f.box,h('p',{textContent:'Wydruk i PDF nie są szyfrowane.'}));
+ if(!await modal('Wydruk techniczny',body,[['Anuluj',null],['Drukuj','ok','primary']]))return;
+ f.apply();if(JSON.stringify(doc.tech)!==JSON.stringify(t))edit(()=>doc.tech=t);
+ techStyle=h('style',{textContent:`@media print{@page{size:${t.paper} landscape;margin:8mm}body{margin:0;background:#fff!important}#print{color:#000}#print svg.sheet{width:${t.paper==='A3'?404:281}mm;height:${t.paper==='A3'?280:193}mm;max-height:none;display:block}.techList{break-before:page;font-size:9pt}.techList table{width:100%}.techList td,.techList th{border-color:#000}.techList thead{display:table-header-group}.techList tr{break-inside:avoid}}`});
+ document.head.append(techStyle);
+ $('print').replaceChildren(techSheet(t),techTables(t));
+ window.print();
+}
+addEventListener('afterprint',()=>{techStyle?.remove();techStyle=null});
+
 /* ---------- przyciski i klawiatura ---------- */
 function step(from,to){if(!from.length)return;to.push(JSON.stringify(doc));doc=JSON.parse(from.pop());sel=null;dirty=true;render()}
 $('bShow').onclick=()=>{startShow();document.documentElement.requestFullscreen?.().catch(()=>{})};
 addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)stopShow()});
 $('bTheme').onclick=()=>{document.body.classList.toggle('neon');render()};
+$('bTech').onclick=techPrint;
 $('bNew').onclick=async()=>{if(await discardOk())reset(empty())};
 $('bDemo').onclick=async()=>{if(await discardOk())demo()};
 $('bPlant').onclick=async()=>{if(await discardOk())plant()};
@@ -637,7 +701,7 @@ $('bFit').onclick=fit;
 $('bList').onclick=list;
 $('bPng').onclick=png;
 $('bPrint').onclick=()=>window.print();
-addEventListener('beforeprint',()=>{const x=exportSvg();if(x){x.s.removeAttribute('width');x.s.removeAttribute('height');$('print').replaceChildren(x.s)}});
+addEventListener('beforeprint',()=>{if(techStyle)return;const x=exportSvg();if(x){x.s.removeAttribute('width');x.s.removeAttribute('height');$('print').replaceChildren(x.s)}});
 addEventListener('afterprint',()=>$('print').replaceChildren());
 $('showIp').onchange=e=>edit(()=>doc.showIp=e.target.checked);
 addEventListener('keydown',e=>{
