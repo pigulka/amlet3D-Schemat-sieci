@@ -176,14 +176,24 @@ const ICONS={
  pdh:[r(6,18,68,30),...[14,28,42,56].map(x=>r(x,25,9,9,'#475569',1)),...dots(42,[18,32,46,60],'#d97706')],
  sdh:[r(10,6,60,50),...[14,28,42].map(y=>r(16,y-2,48,10,'#fff',1)),...dots(15,[22,30],'#16a34a'),...dots(29,[22,30],'#16a34a'),...dots(43,[22,30],'#d97706'),p('M48 15H58M48 29H58M48 43H58')],
  plc:[r(8,8,64,46),...[18,34,50].map(x=>p(`M${x} 8V54`)),...dots(17,[13,26,42,61]),r(56,28,10,18,'#475569',1)],
+ printer3d:[r(12,4,56,52,'none'),r(17,46,46,6),p('M12 16H68'),r(33,11,14,11,'#475569',2),p('M37 22L40 27L43 22',FILL),p('M29 36L40 30L51 36V46H29Z M29 36L40 41L51 36M40 41V46','#fdba74','#c2410c')],
+ intercom:[r(18,4,44,52,FILL,6),r(24,9,14,42,'#fff',7),p('M28 17H34M28 43H34'),r(43,10,14,14,SCR,2),...dots(34,[46,54],INK),...dots(43,[46,54],INK)],
+ vacuum:[c(40,32,25),c(40,32,9,'#fff'),p('M19 20Q40 4 61 20'),...dots(32,[40],ACC),p('M18 50L10 57M62 50L70 57M14 46L5 49M66 46L75 49')],
+ fridge:[r(22,2,36,56,FILL,5),p('M22 22H58M28 9V16M28 28V40'),r(40,28,12,9,SCR,1)],
+ washer:[r(16,4,48,52),p('M16 17H64'),c(40,37,14,'#fff'),c(40,37,8,SCR),...dots(11,[24,32]),r(46,8,12,5,'#475569',1)],
+ hifi:[r(2,12,20,44),r(58,12,20,44),r(25,22,30,34),c(12,42,7,'#475569'),c(68,42,7,'#475569'),c(12,23,3,'#475569'),c(68,23,3,'#475569'),r(29,27,22,8,SCR,1),c(40,46,5,'#fff')],
+ speakers:[r(10,6,24,50,FILL,4),r(46,6,24,50,FILL,4),c(22,40,8,'#475569'),c(58,40,8,'#475569'),c(22,18,4,'#475569'),c(58,18,4,'#475569')],
+ radio:[p('M22 20L56 4'),r(8,20,64,34,FILL,6),c(26,37,11,'#475569'),r(44,27,22,9,SCR,1),...dots(46,[48,56,64],INK)],
+ projector:[r(6,22,56,28,FILL,6),c(46,36,10,SCR),c(46,36,4,'#fff'),p('M14 30H28M14 37H28M14 50V55M54 50V55'),p('M66 28L77 20M68 36H79M66 44L77 52','none','#d97706')],
  zone:[['rect',{x:2,y:6,width:76,height:48,rx:6,fill:'#f1f5f9',stroke:'#64748b','stroke-width':1.5,'stroke-dasharray':'5 3'}]],
  note:[p('M14 6H56L68 18V54H14Z','#fef9c3'),p('M56 6V18H68M22 24H52M22 33H60M22 42H46')]
 };
 /* biblioteka: nową kategorię lub urządzenie dodaje się tutaj */
 const LIB=[
  ['Sieć',[['Router','router'],['Router Wi‑Fi','router',['wifi']],['Router GSM/LTE','router',['gsm']],['Router Wi‑Fi+GSM+BT','router',['wifi','gsm','bt']],['Switch','switch'],['Punkt dostępowy','ap',['wifi']],['Modem','modem'],['Firewall','firewall'],['Radiolinia','radiolink'],['Internet','cloud']]],
- ['Komputery i multimedia',[['PC','pc'],['Stacja robocza','workstation'],['Laptop','laptop',['wifi']],['Serwer','server'],['NAS','nas'],['Drukarka','printer'],['Komórka','phone',['wifi','gsm','bt']],['Tablet','tablet',['wifi']],['TV','tv',['wifi']],['Konsola','console'],['Głośnik','speaker',['wifi','bt']]]],
+ ['Komputery i multimedia',[['PC','pc'],['Stacja robocza','workstation'],['Laptop','laptop',['wifi']],['Serwer','server'],['NAS','nas'],['Drukarka','printer'],['Drukarka 3D','printer3d',['wifi']],['Komórka','phone',['wifi','gsm','bt']],['Tablet','tablet',['wifi']],['TV','tv',['wifi']],['Konsola','console'],['Głośnik','speaker',['wifi','bt']]]],
  ['Zakład / telekom',[['Konwerter RS/Ethernet','converter'],['Krotnica PDH','pdh'],['Krotnica SDH','sdh'],['Sterownik PLC','plc']]],
+ ['Dom inteligentny',[['Domofon','intercom'],['Odkurzacz','vacuum',['wifi']],['Lodówka','fridge',['wifi']],['Pralka','washer',['wifi']],['Wieża audio','hifi',['bt']],['Głośniki','speakers',['bt']],['Radio','radio',['wifi']],['Rzutnik','projector',['wifi']]]],
  ['Kamery, czujki, alarm',[['Kamera','camera'],['Kamera Wi‑Fi','camera',['wifi']],['Kamera kopułkowa','dome'],['Wideodomofon','doorbell',['wifi']],['Czujka ruchu','motion'],['Czujka dymu','smoke'],['Kontaktron','contact'],['Centrala alarmowa','panel'],['Syrena','siren']]],
  ['Czujniki i IoT',[['Domoticz / automatyka','hub',['wifi']],['Czujnik temp.','sensor'],['Czujnik zalania','flood'],['Gniazdko smart','plug',['wifi']],['Żarówka smart','bulb',['wifi']],['Urządzenie IoT','iot',['wifi']],['Inne urządzenie','device']]],
  ['Opisy',[['Strefa / pokój','zone'],['Notatka','note']]]
