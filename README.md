@@ -1,8 +1,15 @@
-# amlet3D Schemat Sieci (0.1 beta)
+# amlet3D Schemat Sieci (0.2 beta)
 
 Program w jednym pliku HTML do rysowania schematów sieci domowej i zakładowej.
 
 ![Podgląd](podglad.jpg)
+
+## Co nowego w 0.2 beta
+
+- Zasilanie: zasilacz, przetwornica, UPS, akumulatory, rozdzielnia, agregat
+- Klimatyzacja i wentylacja: klimatyzator, jednostka zewnętrzna, wentylatory, rekuperator
+- Przyciski powiększania + i −
+- Okienko z nowościami (klik w numer wersji otwiera je ponownie)
 
 ## Uruchomienie
 
@@ -18,6 +25,9 @@ Program w jednym pliku HTML do rysowania schematów sieci domowej i zakładowej.
 - Zestawienie urządzeń i połączeń, eksport PNG, CSV, druk / PDF
 - Wydruk techniczny: czarno-biały schemat z tabelką rysunkową i zestawieniami, A4 lub A3
 - Urządzenia zasilające: zasilacz, przetwornica, UPS, akumulatory, rozdzielnia, agregat
+- Klimatyzacja i wentylacja: klimatyzator, jednostka zewnętrzna, wentylatory, rekuperator
+- Powiększanie przyciskami + i − lub kółkiem myszy
+- Okienko „Co nowego” po aktualizacji
 - Wygląd jasny i neonowy, animowany pokaz
 
 ## Dane
