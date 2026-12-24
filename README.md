@@ -1,8 +1,20 @@
-# amlet3D Schemat Sieci (0.14 beta)
+# amlet3D Schemat Sieci (0.16 beta)
 
 Program w jednym pliku HTML do rysowania schematów sieci domowej i zakładowej.
 
 ![Podgląd](podglad.jpg)
+
+## Co nowego w 0.16 beta
+
+- Porty: dodawanie po dwukliku (domyślnie 4), numerowana listwa i łączenie z portu na port
+- Przełącznica światłowodowa i krosownica
+- Zakładka „Przykłady”: dom, biuro, zakład, monitoring, radiolinia, sieć TETRA
+- Budynek z anteną i budynek z radiolinią
+
+## Co nowego w 0.15 beta
+
+- Radiolinia: jednostka wewnętrzna IDU i zewnętrzna ODU
+- Kategoria „Sieć TETRA”: BTS, radiotelefony, samochód, budynek, dyspozytor, centrala
 
 ## Co nowego w 0.14 beta
 
@@ -102,6 +114,7 @@ Program w jednym pliku HTML do rysowania schematów sieci domowej i zakładowej.
 - Lista portów i śledzenie połączeń
 - Konwertery transmisji oraz kopiuj i wklej
 - Kreator sieci, który rysuje schemat na podstawie odpowiedzi
+- Porty urządzeń, radiolinia i sieć TETRA, zakładka z przykładami
 - Wygląd jasny i neonowy, animowany pokaz
 
 ## Dane
