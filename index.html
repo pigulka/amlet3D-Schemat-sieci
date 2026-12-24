@@ -59,20 +59,21 @@ body.show .cap{display:block}
 #capB{bottom:2.5vmin;font-size:2.4vmin;color:#a5f3fc;text-shadow:0 0 10px #000}
 body.show #board{cursor:pointer}
 body.neon #board{background:transparent}
-body.show #devs text{font-size:14px}
-body.show #links text{font-size:13px}
+body.show #board #devs text{font-size:14px}
+body.show #board #links text{font-size:13px}
 body.show #bg,body.show [data-ui]{display:none}
 body.neon #board text{fill:#f1f5f9;stroke:#0a1026}
-body.neon #devs [stroke="#334155"]{stroke:#7dd3fc}
+body.neon #board #devs [stroke="#334155"]{stroke:#7dd3fc}
 body.neon #board [fill="#e2e8f0"]{fill:#15233f}
 body.neon #board [fill="#fecaca"]{fill:#4c1d2b}
 body.neon #board [fill="#fff"]{fill:#dbeafe}
-body.neon #devs [fill="#334155"]{fill:#7dd3fc}
+body.neon #board #devs [fill="#334155"]{fill:#7dd3fc}
 body.neon #board [stroke="#111827"]{stroke:#cbd5e1}
-body.neon #zones rect{fill:#38bdf8;stroke:#3b5b8c}
-body.neon #devs .dev{filter:drop-shadow(0 0 5px #0ea5e9aa)}
+body.neon #board #zones rect{fill:#38bdf8;stroke:#3b5b8c}
+body.neon #board #devs .dev{filter:drop-shadow(0 0 5px #0ea5e9aa)}
 body.neon #gridp circle{fill:#24365e}
 body.neon aside,body.neon #cables,body.neon footer{background:#0b1226;color:#cbd5e1;border-color:#1e3a5f}
+body.neon aside{color-scheme:dark;scrollbar-color:#2b4a7a #0b1226}
 body.neon aside h3{color:#67e8f9}
 body.neon .item,body.neon .line{background:#111c36;color:#e2e8f0;border-color:#24406a}
 body.neon .item:hover,body.neon .line:hover{border-color:#22d3ee;background:#16264a}
@@ -264,9 +265,11 @@ function drawLink(l){
  el('path',{d,fill:'none',stroke:col,'stroke-width':wd,'stroke-dasharray':dash},g);
  if(l.dir==='ab'||l.dir==='both')arrow(g,P[n-1],P[n-2],col);
  if(l.dir==='ba'||l.dir==='both')arrow(g,P[0],P[1],col);
- const i=Math.floor((n-1)/2),mx=(P[i].x+P[i+1].x)/2,my=(P[i].y+P[i+1].y)/2;
- if(l.label)label(g,mx,my-7,l.label,{'font-size':11});
- const port=(a,b,t)=>{if(!t)return;const len=Math.hypot(b.x-a.x,b.y-a.y)||1,k=Math.min(26/len,.4);label(g,a.x+(b.x-a.x)*k,a.y+(b.y-a.y)*k-4,t,{'font-size':10,fill:col})};
+ /* napisy biegną równolegle do linii i nigdy do góry nogami */
+ const along_=(x,y,a,b,t,o,lift)=>{let d=Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI;if(d>90)d-=180;else if(d<=-90)d+=180;label(g,x,y-lift,t,Object.assign({transform:`rotate(${d} ${x} ${y})`},o))};
+ if(l.label){let i=0,best=0;for(let j=0;j<n-1;j++){const len=Math.hypot(P[j+1].x-P[j].x,P[j+1].y-P[j].y);if(len>best){best=len;i=j}}
+  along_((P[i].x+P[i+1].x)/2,(P[i].y+P[i+1].y)/2,P[i],P[i+1],l.label,{'font-size':11},6)}
+ const port=(a,b,t)=>{if(!t)return;const len=Math.hypot(b.x-a.x,b.y-a.y)||1,k=Math.min(26/len,.4);along_(a.x+(b.x-a.x)*k,a.y+(b.y-a.y)*k,a,b,t,{'font-size':10,fill:col},-12)};
  port(P[0],P[1],l.pa);port(P[n-1],P[n-2],l.pb);
  if(sel===l.id){const raw=points(l);
   for(let s=0;s<raw.length-1;s++)el('circle',{cx:(raw[s].x+raw[s+1].x)/2,cy:(raw[s].y+raw[s+1].y)/2,r:4,fill:'#fff',stroke:ACC,'data-mid':s,'data-ui':1,style:'cursor:grab'},g);
