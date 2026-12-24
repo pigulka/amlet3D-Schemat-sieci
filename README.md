@@ -1,8 +1,12 @@
-# amlet3D Schemat Sieci (0.3 beta)
+# amlet3D Schemat Sieci (0.4 beta)
 
 Program w jednym pliku HTML do rysowania schematów sieci domowej i zakładowej.
 
 ![Podgląd](podglad.jpg)
+
+## Co nowego w 0.4 beta
+
+- Lewy panel można rozciągać (dwuklik na krawędzi przywraca domyślną szerokość)
 
 ## Co nowego w 0.3 beta
 
@@ -34,6 +38,7 @@ Program w jednym pliku HTML do rysowania schematów sieci domowej i zakładowej.
 - Powiększanie przyciskami + i − lub kółkiem myszy
 - Okienko „Co nowego” po aktualizacji
 - Widok palety: duże ikony, miniatury albo lista, zwijane kategorie
+- Rozciągany lewy panel
 - Wygląd jasny i neonowy, animowany pokaz
 
 ## Dane
