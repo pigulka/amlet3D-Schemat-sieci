@@ -1,8 +1,13 @@
-# amlet3D Schemat Sieci (0.6 beta)
+# amlet3D Schemat Sieci (0.7 beta)
 
 Program w jednym pliku HTML do rysowania schematów sieci domowej i zakładowej.
 
 ![Podgląd](podglad.jpg)
+
+## Co nowego w 0.7 beta
+
+- Interfejsy: port szeregowy (COM), port równoległy (LPT), konwerter USB/RS-232
+- Nowe łącza: równoległe (LPT) i RS-422
 
 ## Co nowego w 0.6 beta
 
@@ -39,7 +44,7 @@ Program w jednym pliku HTML do rysowania schematów sieci domowej i zakładowej.
 
 - Przeciągnij i połóż, edycja po dwukliku
 - Urządzenia sieciowe, komputery, kamery, czujki, IoT, telekomunikacja (PDH, SDH, radiolinia)
-- Ethernet, światłowód, RS-232, RS-485, Wi-Fi, E1, STM-1 i inne łącza, ze strzałkami kierunku
+- Ethernet, światłowód, RS-232, RS-422, RS-485, USB, LPT, Wi-Fi, E1, STM-1 i inne łącza, ze strzałkami kierunku
 - Zestawienie urządzeń i połączeń, eksport PNG, CSV, druk / PDF
 - Wydruk techniczny: czarno-biały schemat z tabelką rysunkową i zestawieniami, A4 lub A3
 - Urządzenia zasilające: zasilacz, przetwornica, UPS, akumulatory, rozdzielnia, agregat
@@ -50,6 +55,7 @@ Program w jednym pliku HTML do rysowania schematów sieci domowej i zakładowej.
 - Rozciągany lewy panel
 - Przycisk „Zakończ” z pytaniem o zapis, zapamiętywanie ustawień widoku
 - Powrót do projektu z zaszyfrowanej kopii roboczej (na życzenie)
+- Interfejsy: porty szeregowe i równoległe, konwerter USB/RS-232
 - Wygląd jasny i neonowy, animowany pokaz
 
 ## Dane
