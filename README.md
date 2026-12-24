@@ -1,8 +1,13 @@
-# amlet3D Schemat Sieci (0.2 beta)
+# amlet3D Schemat Sieci (0.3 beta)
 
 Program w jednym pliku HTML do rysowania schematów sieci domowej i zakładowej.
 
 ![Podgląd](podglad.jpg)
+
+## Co nowego w 0.3 beta
+
+- Widok elementów po lewej: duże ikony, miniatury albo lista
+- Zwijane kategorie
 
 ## Co nowego w 0.2 beta
 
@@ -28,6 +33,7 @@ Program w jednym pliku HTML do rysowania schematów sieci domowej i zakładowej.
 - Klimatyzacja i wentylacja: klimatyzator, jednostka zewnętrzna, wentylatory, rekuperator
 - Powiększanie przyciskami + i − lub kółkiem myszy
 - Okienko „Co nowego” po aktualizacji
+- Widok palety: duże ikony, miniatury albo lista, zwijane kategorie
 - Wygląd jasny i neonowy, animowany pokaz
 
 ## Dane
