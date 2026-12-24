@@ -1,8 +1,13 @@
-# amlet3D Schemat Sieci (0.12 beta)
+# amlet3D Schemat Sieci (0.13 beta)
 
 Program w jednym pliku HTML do rysowania schematów sieci domowej i zakładowej.
 
 ![Podgląd](podglad.jpg)
+
+## Co nowego w 0.13 beta
+
+- Konwertery: ETH/światłowód, RS-232/światłowód, RS-232/RS-485
+- Kopiowanie Ctrl+C i Ctrl+V, także między arkuszami
 
 ## Co nowego w 0.12 beta
 
@@ -90,6 +95,7 @@ Program w jednym pliku HTML do rysowania schematów sieci domowej i zakładowej.
 - Kilka arkuszy w jednym pliku, numer i długość kabla
 - Kolorowe oznaczenia VLAN z legendą
 - Lista portów i śledzenie połączeń
+- Konwertery transmisji oraz kopiuj i wklej
 - Wygląd jasny i neonowy, animowany pokaz
 
 ## Dane
