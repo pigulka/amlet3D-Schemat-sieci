@@ -1,8 +1,13 @@
-# amlet3D Schemat Sieci (0.7 beta)
+# amlet3D Schemat Sieci (0.8 beta)
 
 Program w jednym pliku HTML do rysowania schematów sieci domowej i zakładowej.
 
 ![Podgląd](podglad.jpg)
+
+## Co nowego w 0.8 beta
+
+- Wyszukiwarka elementów nad listą po lewej
+- Instrukcja pod przyciskiem „?”
 
 ## Co nowego w 0.7 beta
 
@@ -56,6 +61,7 @@ Program w jednym pliku HTML do rysowania schematów sieci domowej i zakładowej.
 - Przycisk „Zakończ” z pytaniem o zapis, zapamiętywanie ustawień widoku
 - Powrót do projektu z zaszyfrowanej kopii roboczej (na życzenie)
 - Interfejsy: porty szeregowe i równoległe, konwerter USB/RS-232
+- Wyszukiwarka elementów i wbudowana instrukcja
 - Wygląd jasny i neonowy, animowany pokaz
 
 ## Dane
