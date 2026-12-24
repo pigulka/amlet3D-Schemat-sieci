@@ -6,7 +6,9 @@ Program w jednym pliku HTML do rysowania schematów sieci domowej i zakładowej.
 
 ## Uruchomienie
 
-Pobierz `index.html` i otwórz go w Chrome albo Edge. Nie wymaga instalacji ani internetu.
+**Online:** https://pigulka.github.io/amlet3D-Schemat-sieci/
+
+**Offline:** pobierz `index.html` i otwórz go w Chrome albo Edge. Nie wymaga instalacji ani internetu.
 
 ## Możliwości
 
