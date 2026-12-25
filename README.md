@@ -1,8 +1,12 @@
-# amlet3D Schemat Sieci (0.37 beta)
+# amlet3D Schemat Sieci (0.38 beta)
 
 Program w jednym pliku HTML do rysowania schematów sieci domowej i zakładowej.
 
 ![Podgląd](podglad.jpg)
+
+## Co nowego w 0.38 beta
+
+- Uszkodzenie kabla: przerwane włókna i odcięte urządzenia
 
 ## Co nowego w 0.37 beta
 
