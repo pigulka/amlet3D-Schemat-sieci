@@ -1,8 +1,12 @@
-# amlet3D Schemat Sieci (0.43 beta)
+# amlet3D Schemat Sieci (0.44 beta)
 
 Program w jednym pliku HTML do rysowania schematów sieci domowej i zakładowej.
 
 ![Podgląd](podglad.jpg)
+
+## Co nowego w 0.44 beta
+
+- Grupa „Przełączniki przemysłowe”: gotowe switche DIN i 1U z portami RJ45 i SFP.
 
 ## Co nowego w 0.43 beta
 
