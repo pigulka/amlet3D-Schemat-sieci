@@ -1121,7 +1121,8 @@ function addAtCentre(item){
 }
 $('addBtn').onclick=()=>{const on=document.body.classList.toggle('pal');$('addBtn').textContent=on?'✕ Zamknij':'＋ Dodaj'};
 board.addEventListener('pointerdown',()=>{if(document.body.classList.contains('pal'))$('addBtn').click()});
-if(matchMedia('(pointer:coarse)').matches)$('file').removeAttribute('accept');
+if(/Android/i.test(navigator.userAgent))$('file').accept='application/octet-stream,application/json,text/plain';
+else if(matchMedia('(pointer:coarse)').matches)$('file').removeAttribute('accept');
 
 {const fingers=new Map();let pinch=null,hold=0,start=null,moved=false,locked=false;
  const stop=()=>{clearTimeout(hold);hold=0};
