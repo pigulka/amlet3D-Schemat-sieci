@@ -1,8 +1,14 @@
-# amlet3D Schemat Sieci (0.20 beta)
+# amlet3D Schemat Sieci (0.21 beta)
 
 Program w jednym pliku HTML do rysowania schematów sieci domowej i zakładowej.
 
 ![Podgląd](podglad.jpg)
+
+## Co nowego w 0.21 beta
+
+- Ctrl + kliknięcie (albo prawy przycisk) otwiera stronę urządzenia; adres można wpisać w polu „Adres strony”.
+- Ping z menu urządzenia: kopiowanie polecenia (Win+R, Ctrl+V, Enter), bez instalacji.
+- Opcjonalny pomocnik dla Windows (skrypt PowerShell, do doinstalowania) otwiera okno z pingiem po kliknięciu. Przyjmuje tylko adres IP lub nazwę hosta, można go odinstalować. Na komputerze firmowym nie omijaj blokad.
 
 ## Co nowego w 0.20 beta
 - Prawy przycisk myszy na urządzeniu: „Zamień na…” (np. router w switch), edycja, porty, powielanie, usuwanie
