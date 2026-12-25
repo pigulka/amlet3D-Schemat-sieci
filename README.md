@@ -1,8 +1,12 @@
-# amlet3D Schemat Sieci (0.39 beta)
+# amlet3D Schemat Sieci (0.40 beta)
 
 Program w jednym pliku HTML do rysowania schematów sieci domowej i zakładowej.
 
 ![Podgląd](podglad.jpg)
+
+## Co nowego w 0.40 beta
+
+- Kolory włókien i tub (układ A, B lub własny)
 
 ## Co nowego w 0.39 beta
 
