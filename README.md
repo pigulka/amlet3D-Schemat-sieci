@@ -1,8 +1,11 @@
-# amlet3D Schemat Sieci (0.19 beta)
+# amlet3D Schemat Sieci (0.20 beta)
 
 Program w jednym pliku HTML do rysowania schematów sieci domowej i zakładowej.
 
 ![Podgląd](podglad.jpg)
+
+## Co nowego w 0.20 beta
+- Prawy przycisk myszy na urządzeniu: „Zamień na…” (np. router w switch), edycja, porty, powielanie, usuwanie
 
 ## Co nowego w 0.19 beta
 - W szafie: wysokość urządzeń 1–8U i kilka obok siebie na jednej wysokości (1/2, 1/3, 1/4)
