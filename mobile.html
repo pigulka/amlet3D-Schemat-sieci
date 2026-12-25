@@ -224,7 +224,7 @@ header>*,#cables>*{flex:none;white-space:nowrap}
 header button{padding:7px 10px;font-size:13px}
 /* na telefonie najpierw to, co potrzebne od razu */
 header b{font-size:0;margin:0}header b u{font-size:11px}
-header .logo{order:-5}#bUndo{order:-4}#bSave{order:-3}#bOpen{order:-2}header b{order:-1}
+header .logo,header .logolink>.logo{order:-6}#bNew{order:-5}#bUndo{order:-4}#bSave{order:-3}#bOpen{order:-2}header b{order:-1}
 #cables .line{padding:6px 9px}
 footer,#split{display:none}
 aside{position:fixed;left:0;right:0;bottom:0;width:auto!important;height:55vh;height:55dvh;z-index:12;border-right:0;border-top:2px solid #22d3ee;border-radius:14px 14px 0 0;transform:translateY(105%);visibility:hidden;transition:transform .2s,visibility .2s}
@@ -1221,7 +1221,7 @@ async function newPassword(title='Hasło do pliku'){
  if(!ok)return false;
  salt=crypto.getRandomValues(new Uint8Array(16));key=await derive(p1.value,salt,ITER);return true;
 }
-function download(blob,name){const a=h('a',{href:URL.createObjectURL(blob),download:name});a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+function download(blob,name){const a=h('a',{href:URL.createObjectURL(blob),download:name});a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}
 const info=(t,m)=>modal(t,h('p',{textContent:m}),[['OK','ok','primary']]);
 let saving=false;
 async function save(){
@@ -1229,13 +1229,17 @@ async function save(){
  try{
   if(!key&&!await newPassword())return false;
   const snapshot=JSON.stringify(doc),text=await encrypt();
-  if(window.showSaveFilePicker){
+  // na telefonie okno „Zapisz jako” potrafi zostawić pusty plik (0 B), więc zapis idzie przez Pobrane
+  const phone=/Android/i.test(navigator.userAgent)||matchMedia('(pointer:coarse)').matches;
+  if(window.showSaveFilePicker&&!phone){
    try{
     if(!handle)handle=await showSaveFilePicker({suggestedName:fileName,types:[{description:'Schemat sieci',accept:{'application/octet-stream':['.schemat']}}]});
     const w=await handle.createWritable();await w.write(text);await w.close();fileName=handle.name;
    }catch(e){if(e.name==='AbortError')return false;handle=null;download(new Blob([text]),fileName)}
   }else download(new Blob([text]),fileName);
-  dirty=snapshot!==JSON.stringify(doc);render();return true;
+  dirty=snapshot!==JSON.stringify(doc);render();
+  if(phone)await info('Zapisano','Plik „'+fileName+'” trafił do folderu Pobrane.');
+  return true;
  }catch(e){await info('Nie zapisano',e.message);return false}
  finally{saving=false}
 }
