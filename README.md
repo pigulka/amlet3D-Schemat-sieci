@@ -1,8 +1,13 @@
-# amlet3D Schemat Sieci (0.16.1 beta)
+# amlet3D Schemat Sieci (0.17 beta)
 
 Program w jednym pliku HTML do rysowania schematów sieci domowej i zakładowej.
 
 ![Podgląd](podglad.jpg)
+
+## Co nowego w 0.17 beta
+- Zaawansowana konfiguracja portów (dwuklik na urządzeniu): nazwa, rodzaj, VLAN i opis każdego portu
+- Podłączanie urządzeń wprost z tabeli portów
+- Numerowane porty włączasz tylko tam, gdzie są potrzebne
 
 ## Co nowego w 0.16.1 beta
 
@@ -119,6 +124,7 @@ Program w jednym pliku HTML do rysowania schematów sieci domowej i zakładowej.
 - Konwertery transmisji oraz kopiuj i wklej
 - Kreator sieci, który rysuje schemat na podstawie odpowiedzi
 - Porty urządzeń, radiolinia i sieć TETRA, zakładka z przykładami
+- Porty urządzeń: do 48, z nazwami, rodzajem, VLAN i opisem
 - Wygląd jasny i neonowy, animowany pokaz
 
 ## Dane
