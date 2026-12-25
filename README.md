@@ -1,8 +1,12 @@
-# amlet3D Schemat Sieci (0.27 beta)
+# amlet3D Schemat Sieci (0.28 beta)
 
 Program w jednym pliku HTML do rysowania schematów sieci domowej i zakładowej.
 
 ![Podgląd](podglad.jpg)
+
+## Co nowego w 0.28 beta
+
+- Nowa grupa „RTV i audio”: DVD, magnetowid, dekoder, tuner SAT, antena satelitarna, amplituner oraz wieża, radio, głośniki i rzutnik
 
 ## Co nowego w 0.27 beta
 
