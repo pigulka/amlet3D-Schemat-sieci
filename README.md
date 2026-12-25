@@ -1,8 +1,13 @@
-# amlet3D Schemat Sieci (0.24 beta)
+# amlet3D Schemat Sieci (0.25 beta)
 
 Program w jednym pliku HTML do rysowania schematów sieci domowej i zakładowej.
 
 ![Podgląd](podglad.jpg)
+
+## Co nowego w 0.25 beta
+
+- Prawy przycisk myszy → „✨ Rozmieść wszystko automatycznie”: urządzenia układają się według połączeń, strefy i szafa zostają.
+- „Rozmieść zaznaczone” dla części schematu; „Cofnij” przywraca poprzedni układ.
 
 ## Co nowego w 0.24 beta
 
