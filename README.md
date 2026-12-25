@@ -1,8 +1,12 @@
-# amlet3D Schemat Sieci (0.26 beta)
+# amlet3D Schemat Sieci (0.27 beta)
 
 Program w jednym pliku HTML do rysowania schematów sieci domowej i zakładowej.
 
 ![Podgląd](podglad.jpg)
+
+## Co nowego w 0.27 beta
+
+- „Zestawienie”: suma długości kabli, osobno dla każdego rodzaju i razem (także w CSV); również w wersji mobilnej.
 
 ## Co nowego w 0.26 beta
 
