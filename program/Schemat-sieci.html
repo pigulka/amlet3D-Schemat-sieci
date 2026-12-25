@@ -1546,6 +1546,7 @@ $('bHelp').onclick=async()=>{
  const body=h('div',{style:'max-width:460px;max-height:60vh;overflow:auto'},
   h('p',{textContent:'amlet3D Schemat Sieci rysuje schematy sieci i instalacji. Działa w przeglądarce, niczego nie wysyła, a projekt zapisuje w Twoim pliku chronionym hasłem.'}),
   h('p',{},'Strona programu: ',h('a',{href:'https://pigulka.github.io/amlet3D-Schemat-sieci/',target:'_blank',rel:'noopener',textContent:'https://pigulka.github.io/amlet3D-Schemat-sieci/'}),' · kliknięcie w logo też ją otwiera.'),
+  h('p',{},'Kanał YouTube: ',h('a',{href:'https://www.youtube.com/@amletka2',target:'_blank',rel:'noopener',textContent:'amlet3D – Elektronika i Software'})),
   h('h3',{textContent:'Obsługa'}),list(HELP_BASIC),
   h('h3',{textContent:'Strona urządzenia i ping'}),list(HELP_PING));
  if(await modal('Pomoc',body,[['Zamknij',null,'primary'],['Ping – instalacja','ping']])==='ping')helperDialog();

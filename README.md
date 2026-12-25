@@ -124,6 +124,8 @@ Program w jednym pliku HTML do rysowania schematów sieci domowej i zakładowej.
 
 ## Uruchomienie
 
+**YouTube:** https://www.youtube.com/@amletka2
+
 **Online:** https://pigulka.github.io/amlet3D-Schemat-sieci/
 
 **Offline:** pobierz [ZIP](pobierz/amlet3D-Schemat-Sieci.zip), rozpakuj i otwórz `Schemat-sieci.html` w Chrome albo Edge. Nie wymaga instalacji ani internetu.
