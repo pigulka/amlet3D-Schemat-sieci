@@ -1,8 +1,13 @@
-# amlet3D Schemat Sieci (0.25 beta)
+# amlet3D Schemat Sieci (0.26 beta)
 
 Program w jednym pliku HTML do rysowania schematów sieci domowej i zakładowej.
 
 ![Podgląd](podglad.jpg)
+
+## Co nowego w 0.26 beta
+
+- Prawy przycisk → „✨ Wyrównaj (zachowaj mój układ)”: równa rzędy i kolumny, nie przestawia schematu.
+- „Ułóż od nowa” pionowo albo poziomo; „Cofnij” przywraca poprzedni układ.
 
 ## Co nowego w 0.25 beta
 
