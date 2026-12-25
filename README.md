@@ -1,8 +1,13 @@
-# amlet3D Schemat Sieci (0.18 beta)
+# amlet3D Schemat Sieci (0.19 beta)
 
 Program w jednym pliku HTML do rysowania schematów sieci domowej i zakładowej.
 
 ![Podgląd](podglad.jpg)
+
+## Co nowego w 0.19 beta
+- W szafie: wysokość urządzeń 1–8U i kilka obok siebie na jednej wysokości (1/2, 1/3, 1/4)
+- Powiększanie elementów na planie
+- Nowy element „Własna chmura”, osobno od Internetu
 
 ## Co nowego w 0.18 beta
 - Szafa 19″ od 6U do 47U: urządzenia układają się w niej jako panele
@@ -134,7 +139,7 @@ Program w jednym pliku HTML do rysowania schematów sieci domowej i zakładowej.
 - Kreator sieci, który rysuje schemat na podstawie odpowiedzi
 - Porty urządzeń, radiolinia i sieć TETRA, zakładka z przykładami
 - Porty urządzeń: do 48, z nazwami, rodzajem, VLAN i opisem
-- Szafa 19″ z miejscami U
+- Szafa 19″ z miejscami U, urządzenia 1–8U i o węższej szerokości
 - Wygląd jasny i neonowy, animowany pokaz
 
 ## Dane
