@@ -211,6 +211,9 @@ dialog:has(.ptable){max-width:98vw}
 .swap button{width:96px;padding:4px;font-size:11px;background:#fff;color:#0f172a;border:1px solid #cbd5e1;border-radius:6px;cursor:pointer}
 .swap button:hover{border-color:#f97316;background:#fff7ed}
 .swap svg{display:block;width:100%;height:46px}
+#tip{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);z-index:25;background:#f97316;color:#fff;padding:10px 16px;border-radius:8px;box-shadow:0 8px 24px #0008;font-size:14px;max-width:92vw}
+#tip[hidden]{display:none}
+@media print{#tip{display:none!important}}
 </style>
 </head>
 <body class="neon">
@@ -227,7 +230,7 @@ dialog:has(.ptable){max-width:98vw}
 <button id="bRedo" title="Ctrl+Y">Ponów</button>
 <i></i><button id="bFit">Dopasuj widok</button>
 <button id="bList">Zestawienie</button>
-<button id="bPing" title="Skrypt ping dla adresów z arkusza">📶 Ping</button>
+<button id="bPing" title="Ping i pomocnik ping">📶 Ping</button>
 <i></i><button id="bPng">PNG</button>
 <button id="bPrint">Drukuj / PDF</button>
 <button id="bTech">Wydruk techniczny</button><button id="bDup" hidden title="Pokaż powtórzone adresy">⚠</button><button id="bHelp" title="Jak używać programu">?</button>
@@ -250,9 +253,10 @@ dialog:has(.ptable){max-width:98vw}
 <div id="selBar" hidden><button id="bPorts" title="Zaawansowana konfiguracja portów">⚙ Porty</button><button id="bPath" title="Którędy to urządzenie łączy się dalej">Droga do Internetu</button><button id="bFail" title="Co straci łączność po awarii tego urządzenia">Co padnie po awarii</button></div>
 <div id="traceBox" hidden><span id="traceMsg"></span><button id="bTraceX" title="Zamknij (Esc)">✕</button></div>
 <div id="zoomBox"><button id="zSel" title="Zaznaczanie ramką (albo Shift + przeciągnięcie)">▭</button><button id="zOut" title="Pomniejsz">−</button><span id="zVal">100%</span><button id="zIn" title="Powiększ">+</button></div>
+<div id="tip" hidden role="status"></div>
 <div id="news" hidden role="status">
 <b>Co nowego w wersji 0.21 beta</b>
-<ul><li>Ctrl + kliknięcie (albo prawy przycisk) otwiera stronę urządzenia</li><li>„📶 Ping”: skrypt dla Windows sprawdzający adresy z arkusza</li></ul>
+<ul><li>Ctrl + kliknięcie (albo prawy przycisk) otwiera stronę urządzenia</li><li>Ping z menu urządzenia: kopiowanie polecenia (Win+R) albo, po doinstalowaniu pomocnika, okno od razu</li></ul>
 <p>Program nie łączy się z internetem. Masz kopię na dysku? Nowszą wersję sprawdzisz na <a href="https://pigulka.github.io/amlet3D-Schemat-sieci/test.html" target="_blank" rel="noopener noreferrer">stronie programu</a>.</p>
 <button id="newsOk">OK, rozumiem</button>
 </div>
@@ -987,30 +991,69 @@ function webUrl(n){
  try{const u=new URL(t);return u.protocol==='http:'||u.protocol==='https:'?u.href:''}catch(e){return''}
 }
 function openWeb(n){const u=webUrl(n);if(u)window.open(u,'_blank','noopener,noreferrer');else info('Strona urządzenia','Wpisz w urządzeniu adres IP albo adres strony (dwuklik na urządzeniu).')}
+/* dwie drogi: kopiowanie polecenia (nic nie trzeba instalować) albo pomocnik otwierający okno */
+let helper=false;try{helper=localStorage.getItem('amlet-t-pinghelper')==='1'}catch(e){}
+function launch(url){h('a',{href:url}).click()}
+function setHelper(v){helper=v;try{v?localStorage.setItem('amlet-t-pinghelper','1'):localStorage.removeItem('amlet-t-pinghelper')}catch(e){}pingLabel()}
+function pingLabel(){$('bPing').textContent=helper?'📶 Ping':'📶 Ping (wymaga doinstalowania)'}
+let tipTimer=0;
+function tip(text){$('tip').textContent=text;$('tip').hidden=false;clearTimeout(tipTimer);tipTimer=setTimeout(()=>$('tip').hidden=true,8000)}
 async function copyPing(n){
- const cmd=hosts(n).map(h=>'ping '+h).join(' & ');
- try{await navigator.clipboard.writeText(cmd)}catch(e){}
- const box=h('input',{value:cmd,readOnly:true,style:'width:min(360px,80vw);padding:6px;font-family:monospace'});
- const a=modal('Polecenie ping',h('div',{},h('p',{textContent:'Skopiuj i wklej w Wierszu polecenia (Win+R, wpisz cmd).'}),box),[['Zamknij',null,'primary']]);
- box.select();await a;
+ const cmd='ping -t '+hosts(n)[0];
+ try{await navigator.clipboard.writeText(cmd);tip('Skopiowano „'+cmd+'”. Teraz: Win+R, Ctrl+V, Enter.')}
+ catch(e){const box=h('input',{value:cmd,readOnly:true,style:'width:min(360px,80vw);padding:6px;font-family:monospace'});
+  const a=modal('Polecenie ping',h('div',{},h('p',{textContent:'Skopiuj (Ctrl+C), potem Win+R, Ctrl+V, Enter.'}),box),[['Zamknij',null,'primary']]);box.select();await a}
 }
-function pingList(){
- return doc.nodes.filter(n=>!isPlain(n)).flatMap(n=>hosts(n).map(ip=>[ip,String(n.name).replace(/[^\p{L}\p{N} ._()-]/gu,' ').trim()]));
+const runPing=n=>launch('amletping:'+hosts(n)[0]);
+/* skrypty PowerShell pomocnika; tylko ASCII, żeby Windows PowerShell czytał je bez błędów */
+function pingInstaller(){
+ return['# amlet3D Schemat Sieci - pomocnik ping (tylko dla biezacego uzytkownika)',
+  "$dir = Join-Path $env:LOCALAPPDATA 'amlet3D\\Ping'",
+  'New-Item -ItemType Directory -Force -Path $dir | Out-Null',
+  "$code = @'",
+  'param([string]$u)',
+  "# przyjmuje wylacznie adres IP albo nazwe hosta",
+  "if ($u -notmatch '^amletping:(?<adres>[A-Za-z0-9]([A-Za-z0-9.\\-]{0,251}[A-Za-z0-9])?)/?\\z') { exit 1 }",
+  "$adres = $Matches['adres']",
+  '$Host.UI.RawUI.WindowTitle = "Ping $adres"',
+  '& "$env:SystemRoot\\System32\\PING.EXE" -t $adres',
+  "Read-Host 'Enter zamyka okno'",
+  "'@",
+  "$file = Join-Path $dir 'ping.ps1'",
+  'Set-Content -Path $file -Value $code -Encoding ASCII',
+  "$key = 'HKCU:\\Software\\Classes\\amletping'",
+  'New-Item -Path "$key\\shell\\open\\command" -Force | Out-Null',
+  "Set-ItemProperty -Path $key -Name '(default)' -Value 'URL:amletping'",
+  "Set-ItemProperty -Path $key -Name 'URL Protocol' -Value ''",
+  "$ps = Join-Path $env:SystemRoot 'System32\\WindowsPowerShell\\v1.0\\powershell.exe'",
+  `$cmd = '"{0}" -NoProfile -ExecutionPolicy RemoteSigned -File "{1}" "%1"' -f $ps, $file`,
+  `Set-ItemProperty -Path "$key\\shell\\open\\command" -Name '(default)' -Value $cmd`,
+  "Read-Host 'Gotowe. Wroc do programu i kliknij Sprawdz. Enter zamyka okno'",''].join('\r\n');
 }
-function pingScript(list){
- return['@echo off','chcp 65001 >nul','title Ping urzadzen - amlet3D Schemat Sieci','set OK=0','set BRAK=0','echo Sprawdzam '+list.length+' adresow...','echo.',
-  ...list.map(([ip,name])=>`call :sprawdz ${ip} "${name}"`),
-  'echo.','echo Odpowiada: %OK%   Brak odpowiedzi: %BRAK%','pause','exit /b','',
-  ':sprawdz','ping -4 -n 2 -w 1000 %1 | find "TTL=" >nul','if errorlevel 1 (set /a BRAK+=1& echo [ BRAK ]  %1  %~2) else (set /a OK+=1& echo [  OK  ]  %1  %~2)','exit /b',''].join('\r\n');
+function pingRemover(){
+ return["Remove-Item -Path 'HKCU:\\Software\\Classes\\amletping' -Recurse -Force -ErrorAction SilentlyContinue",
+  "Remove-Item -Path (Join-Path $env:LOCALAPPDATA 'amlet3D\\Ping') -Recurse -Force -ErrorAction SilentlyContinue",
+  "Read-Host 'Pomocnik ping usuniety. Enter zamyka okno'",''].join('\r\n');
 }
-async function pingAll(){
- const list=pingList();
- if(!list.length)return info('Ping','Żadne urządzenie na tym arkuszu nie ma adresu IP.');
- const body=h('div',{style:'max-width:440px'},h('p',{textContent:`Przeglądarka nie potrafi sama pingować, więc program zapisze skrypt dla Windows (ping.bat) dla adresów z tego arkusza: ${list.length}. Uruchom go dwuklikiem.`}),
-  h('p',{textContent:'Plik ping.bat zawiera nazwy i adresy IP bez szyfrowania. Windows może ostrzec przed plikiem pobranym z internetu.'}));
- if(await modal('Ping wszystkich urządzeń',body,[['Anuluj',null],['Pobierz ping.bat','ok','primary']]))download(new Blob([pingScript(list)],{type:'application/octet-stream'}),'ping.bat');
+const saveScript=(text,name)=>download(new Blob([text],{type:'application/octet-stream'}),name);
+async function helperDialog(){
+ const p=t=>h('p',{textContent:t});
+ const body=h('div',{style:'max-width:460px'},...(helper?
+  [p('Pomocnik jest włączony: „Ping” w menu urządzenia (prawy przycisk) otwiera od razu okno z pingiem.')]:
+  [p('Bez instalacji: prawy przycisk na urządzeniu → „Ping (kopiuj)”, potem Win+R, Ctrl+V, Enter.'),
+   p('Okno od razu po kliknięciu wymaga doinstalowania pomocnika (Windows, raz na komputerze):'),
+   h('ol',{},h('li',{textContent:'„Pobierz instalator”.'}),h('li',{textContent:'Na pliku: prawy przycisk → „Uruchom za pomocą programu PowerShell”.'}),h('li',{textContent:'Wróć tu i kliknij „Sprawdź”.'})),
+   p('W firmie skrypty mogą być zablokowane. Wtedy zapytaj dział IT albo korzystaj z kopiowania.')]));
+ const a=await modal('Ping',body,helper?[['Zamknij',null,'primary'],['Pobierz odinstalowanie','remove'],['Nie używaj pomocnika','off']]:[['Zamknij',null],['Pobierz instalator','get','primary'],['Sprawdź','check']]);
+ if(a==='get'){saveScript(pingInstaller(),'amlet-t-ping-instaluj.ps1');return helperDialog()}
+ if(a==='remove'){saveScript(pingRemover(),'amlet-t-ping-usun.ps1');setHelper(false)}
+ if(a==='off')setHelper(false);
+ if(a==='check'){launch('amletping:127.0.0.1');
+  const ok=await modal('Sprawdzenie',h('div',{},p('Czy otworzyło się okno z pingiem? Jeśli przeglądarka o to pyta, pozwól otworzyć.')),[['Nie',null],['Tak','yes','primary']]);
+  if(ok)setHelper(true)}
 }
-$('bPing').onclick=pingAll;
+$('bPing').onclick=()=>{const n=node(sel);if(helper&&n&&!isPlain(n)&&hosts(n).length)runPing(n);else helperDialog()};
+pingLabel();
 
 /* ---------- menu pod prawym przyciskiem (na dotyku: przytrzymanie) ---------- */
 const ctx=h('div',{id:'ctx',hidden:true});document.body.append(ctx);
@@ -1041,7 +1084,7 @@ function openCtx(n,x,y){
  sel=n.id;multi.clear();render();
  const item=(text,fn)=>h('button',{type:'button',textContent:text,onclick:()=>{closeCtx();fn()}});
  const device=!isPlain(n);
- ctx.replaceChildren(...[device&&webUrl(n)&&item('🌐 Otwórz stronę urządzenia',()=>openWeb(n)),device&&hosts(n).length&&item('📶 Ping (kopiuj polecenie)',()=>copyPing(n)),device&&item('⇄ Zamień na…',()=>pickSwap(n)),item('✎ Edytuj',()=>editNode(n)),device&&item('⚙ Porty',()=>portList(n)),
+ ctx.replaceChildren(...[device&&webUrl(n)&&item('🌐 Otwórz stronę urządzenia',()=>openWeb(n)),device&&hosts(n).length&&helper&&item('📶 Ping',()=>runPing(n)),device&&hosts(n).length&&item('📋 Ping (kopiuj: Win+R)',()=>copyPing(n)),device&&hosts(n).length&&!helper&&item('📶 Ping w oknie – wymaga doinstalowania',helperDialog),device&&item('⇄ Zamień na…',()=>pickSwap(n)),item('✎ Edytuj',()=>editNode(n)),device&&item('⚙ Porty',()=>portList(n)),
   item('⧉ Powiel',()=>{if(copySel())pasteClip()}),item('🗑 Usuń',()=>remove(n.id))].filter(Boolean));
  ctx.hidden=false;
  ctx.style.left=Math.min(x,innerWidth-ctx.offsetWidth-6)+'px';ctx.style.top=Math.min(y,innerHeight-ctx.offsetHeight-6)+'px';
