@@ -1,8 +1,12 @@
-# amlet3D Schemat Sieci (0.30 beta)
+# amlet3D Schemat Sieci (0.31 beta)
 
 Program w jednym pliku HTML do rysowania schematów sieci domowej i zakładowej.
 
 ![Podgląd](podglad.jpg)
+
+## Co nowego w 0.31 beta
+
+- Trasa światłowodu: liczba włókien na kablu (np. 48J), po wskazaniu włókna podświetla się cała droga przez przełącznice; przekrosowania (inny numer włókna za przełącznicą)
 
 ## Co nowego w 0.30 beta
 
