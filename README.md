@@ -1,8 +1,13 @@
-# amlet3D Schemat Sieci (0.21 beta)
+# amlet3D Schemat Sieci (0.22 beta)
 
 Program w jednym pliku HTML do rysowania schematów sieci domowej i zakładowej.
 
 ![Podgląd](podglad.jpg)
+
+## Co nowego w 0.22 beta
+
+- Strona programu https://pigulka.github.io/amlet3D-Schemat-sieci/ z przyciskami „Uruchom online” i „Pobierz ZIP”; kliknięcie w logo ją otwiera.
+- Przycisk „? Pomoc” z opisem programu i instrukcją pinga.
 
 ## Co nowego w 0.21 beta
 
@@ -121,7 +126,7 @@ Program w jednym pliku HTML do rysowania schematów sieci domowej i zakładowej.
 
 **Online:** https://pigulka.github.io/amlet3D-Schemat-sieci/
 
-**Offline:** pobierz `index.html` i otwórz go w Chrome albo Edge. Nie wymaga instalacji ani internetu.
+**Offline:** pobierz [ZIP](pobierz/amlet3D-Schemat-Sieci.zip), rozpakuj i otwórz `Schemat-sieci.html` w Chrome albo Edge. Nie wymaga instalacji ani internetu.
 
 ## Możliwości
 

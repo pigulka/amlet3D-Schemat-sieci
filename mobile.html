@@ -1331,7 +1331,7 @@ function plant(){
  link(office,add('Drukarka','printer',620,450,'192.168.20.50'));
  const prod=add('Switch produkcja','switch',380,620,'192.168.30.2');link(core,prod,'fiber','none','światłowód');d.links.at(-1).pts=[{x:510,y:300},{x:760,y:310},{x:760,y:600}];
  link(prod,add('PC 4 operator','pc',60,620,'192.168.30.14'));link(prod,add('PC 5 utrzymanie ruchu','workstation',200,720,'192.168.30.15'));
- const conv=add('Konwerter (Moxa)','converter',420,750,'192.168.30.20');link(prod,conv);
+ const conv=add('Konwerter RS/ETH','converter',420,750,'192.168.30.20');link(prod,conv);
  link(conv,add('Sterownik PLC','plc',240,890),'rs485','both','Modbus RTU');
  link(conv,add('Czujnik / licznik','sensor',540,890),'rs232','ba');
  const sdh=add('Krotnica SDH','sdh',660,620);link(prod,sdh);
