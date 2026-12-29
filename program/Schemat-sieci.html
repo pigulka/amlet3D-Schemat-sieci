@@ -189,7 +189,8 @@ body.neon #wizard button{background:#111c36;color:#e2e8f0;border-color:#24406a}
 #wizard input,#wizard select{padding:5px;border-radius:6px;border:1px solid #94a3b8;font:inherit}
 .wrow input{text-align:center;width:100%;box-sizing:border-box}
 .wopt{display:flex;flex-direction:column;gap:8px;max-width:520px}
-.wbar{display:flex;justify-content:space-between;margin-top:18px}
+.wbar{display:flex;justify-content:space-between;margin-top:18px;position:sticky;bottom:-18px;padding:10px 0;background:#f8fafc;z-index:1}
+body.neon .wbar{background:#0b1226}
 @media print{#wizard{display:none!important}}
 #board #devs text.pn{fill:#0f172a!important;stroke:none!important;filter:none;font-size:7px!important}
 #board #devs text.pu{fill:#fff!important;stroke:none!important;filter:none;font-size:7px!important}
