@@ -1,8 +1,16 @@
-# amlet3D Schemat Sieci (0.46 beta)
+# amlet3D Schemat Sieci (0.47 beta)
 
 Program w jednym pliku HTML do rysowania schematów sieci domowej i zakładowej.
 
 ![Podgląd](podglad.jpg)
+
+## Co nowego w 0.47 beta
+
+- Szafa wstawiona kliknięciem mieści się na ekranie, a sprzęt ustawia się w niej od góry.
+- Internet, komputery i telefony stają obok szafy. Przeciągnąć do szafy nadal można wszystko.
+- Krotnica PDH łączy się z radiolinią, IDU i inną krotnicą kablem E1.
+- Kabel do urządzenia w szafie prowadzony z góry lub z dołu omija szafę bokiem.
+- „Dopasuj widok” nie chowa urządzeń pod przyciskami.
 
 ## Co nowego w 0.46 beta
 
