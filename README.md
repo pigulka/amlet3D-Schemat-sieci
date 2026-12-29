@@ -1,8 +1,15 @@
-# amlet3D Schemat Sieci (0.45 beta)
+# amlet3D Schemat Sieci (0.46 beta)
 
 Program w jednym pliku HTML do rysowania schematów sieci domowej i zakładowej.
 
 ![Podgląd](podglad.jpg)
+
+## Co nowego w 0.46 beta
+
+- Przyciski „Porty”, „Droga do Internetu” i „Co padnie po awarii” są obok arkuszy i nie zasłaniają urządzeń.
+- Kreator „Dom”: czujnik temperatury i zalania, czujka dymu (alarm ppoż.), czujka ruchu, kontaktron i syrena.
+- Automatyczny rodzaj łącza: czujki alarmowe przewodem, czujniki domowe radiem.
+- Wyszukiwarka zna słowa „ppoż” i „pożar” oraz liczbę mnogą, np. „czujniki”.
 
 ## Co nowego w 0.45 beta
 
