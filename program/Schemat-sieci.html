@@ -20,10 +20,10 @@ main{flex:1;display:flex;min-height:0}
 aside{width:196px;overflow:auto;border-right:1px solid #cbd5e1;background:#f8fafc;padding:6px}
 aside h3{margin:8px 2px 4px;font-size:11px;text-transform:uppercase;color:#64748b}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:4px}
-.item{border:1px solid #cbd5e1;border-radius:6px;background:#fff;text-align:center;padding:2px;cursor:grab;font-size:11px;line-height:1.2;user-select:none}
+.item{border:1px solid #cbd5e1;border-radius:6px;background:#fff;text-align:center;padding:2px;cursor:grab;font-size:12px;line-height:1.2;user-select:none}
 .item:hover{border-color:#2563eb}
 #cables{display:flex;flex-wrap:wrap;gap:4px;align-items:center;padding:4px 10px;background:#f1f5f9;border-bottom:1px solid #cbd5e1;font-size:11px}
-.line{display:flex;align-items:center;gap:5px;padding:1px 7px;font-size:11px}
+.line{display:flex;align-items:center;gap:5px;padding:1px 7px;font-size:12px}
 .line svg{width:30px;height:10px;flex:none}
 .line.on{border-color:#2563eb;background:#dbeafe;font-weight:600}
 .item svg{width:76px;height:56px;display:block;margin:auto;pointer-events:none}
@@ -217,11 +217,29 @@ dialog:has(.ptable){max-width:98vw}
 @media print{#tip{display:none!important}}
 #lPlan[hidden]{display:none}
 .ftable{border-collapse:collapse;width:100%}.ftable th,.ftable td{border:1px solid #e2e8f0;padding:2px 6px;text-align:left}.ftable th{position:sticky;top:0;background:#f1f5f9}.ftable select,.ftable input{padding:2px 4px;border:1px solid #cbd5e1;border-radius:4px}
+/* ---------- start: pusta plansza ---------- */
+main{position:relative}
+#start{position:absolute;left:calc(50% + 98px);top:46%;transform:translate(-50%,-50%);z-index:4;width:min(400px,calc(100% - 230px));padding:18px 20px;border-radius:12px;border:1px solid #cbd5e1;background:#fff;color:#0f172a;box-shadow:0 8px 30px #0003;text-align:center;font-size:14px}
+#start[hidden]{display:none}
+#start h2{margin:0 0 4px;font-size:18px}#start p{margin:0 0 12px}
+#start button{display:block;width:100%;margin:8px 0;padding:10px 12px;font-size:14px;text-align:left;border-radius:8px}
+#start button small{display:block;opacity:.8;font-size:12px}
+#start button.primary:hover{background:#1d4ed8}
+#start .mob{margin:10px 0 0;font-size:13px}
+body.neon #start{background:#0f1830;color:#e5edff;border-color:#2b4a7a}
+body.neon #start button:not(.primary){background:#111c36;color:#e2e8f0;border-color:#24406a}
+body.neon #start a{color:#67e8f9}
+body.show #start,body.wiz #start{display:none}
+@media print{#start{display:none!important}}
+#cables:not(.all) .line.more:not(.on){display:none}
+.err{width:0;min-width:100%}
+ol.help{margin:0;padding-left:20px;max-width:460px;font-size:13px}ol.help li{margin:4px 0}
+@media screen and (max-width:760px){#start{position:fixed;left:50%;width:min(400px,92vw)}}
 </style>
 </head>
 <body class="neon">
 <header>
-<a class="logolink" href="https://pigulka.github.io/amlet3D-Schemat-sieci/" target="_blank" rel="noopener" title="Strona programu" style="display:contents"><img class="logo" src="data:image/jpeg;base64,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" alt="amlet3D"></a><b>amlet3D Schemat Sieci <small style="color:#67e8f9"><u id="ver" title="Co nowego?" style="text-decoration:none;cursor:pointer">0.44 beta</u></small></b>
+<a class="logolink" href="https://pigulka.github.io/amlet3D-Schemat-sieci/" target="_blank" rel="noopener" title="Strona programu" style="display:contents"><img class="logo" src="data:image/jpeg;base64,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" alt="amlet3D"></a><b>amlet3D Schemat Sieci <small style="color:#67e8f9"><u id="ver" title="Co nowego?" style="text-decoration:none;cursor:pointer">0.45 beta</u></small></b>
 <div class="tabs"><button id="tabDraw" class="on">Schemat</button><button id="tabWiz">✨ Kreator sieci</button><button id="tabEx">📚 Przykłady</button></div>
 <button id="bShow" title="Animowana prezentacja, Esc kończy">★ Pokaz</button>
 <button id="bTheme" title="Przełącz wygląd">Jasny / neon</button>
@@ -245,9 +263,14 @@ dialog:has(.ptable){max-width:98vw}
 <main>
 <aside id="palette"></aside><div id="split" title="Przeciągnij, aby zmienić szerokość (dwuklik: domyślna)"></div>
 <svg id="board" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="gridp" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#cbd5e1"/></pattern></defs><g id="world"><rect x="-10000" y="-10000" width="20000" height="20000" fill="url(#gridp)" id="bg"/><g id="links"></g><g id="devs"></g><path id="temp" fill="none" stroke="#2563eb" stroke-width="2" stroke-dasharray="4 4" pointer-events="none"/></g></svg>
+<div id="start" hidden><h2>Od czego zaczynamy?</h2><p>Wybierz, co Ci pasuje. Wszystko można potem zmienić.</p>
+<button type="button" class="primary" id="stWiz">✨ Kreator sieci<small>Odpowiadasz na kilka pytań, program rysuje schemat</small></button>
+<button type="button" id="stEx">📚 Przykłady<small>Gotowe schematy: dom, biuro, zakład, monitoring</small></button>
+<button type="button" id="stDraw">✏ Rysuję od zera<small>Klikasz urządzenia na liście po lewej</small></button>
+<p class="mob" id="startMob" hidden>Jesteś na telefonie? Wygodniejsza jest <a href="https://pigulka.github.io/amlet3D-Schemat-sieci/mobile.html">wersja mobilna</a>.</p></div>
 </main>
 <div id="sheets"></div>
-<footer>Przeciągnij klocek na planszę. Wybierz rodzaj kabla, a potem niebieską kropkę przeciągnij na drugie urządzenie. Dwuklik = edycja. Zaznaczoną linię wyginasz małymi punktami (dwuklik na punkcie go usuwa). Del usuwa, Ctrl+C / Ctrl+V kopiuje i wkleja, Ctrl+D powiela, kółko myszy = zoom.</footer>
+<footer>Kliknij klocek albo przeciągnij go na planszę. Połączenie: najedź na urządzenie i przeciągnij niebieską kropkę na drugie. Dwuklik = edycja. Zaznaczoną linię wyginasz małymi punktami (dwuklik na punkcie go usuwa). Del usuwa, Ctrl+C / Ctrl+V kopiuje i wkleja, Ctrl+D powiela, kółko myszy = zoom.</footer>
 <div id="capT" class="cap"><img alt="amlet3D"><span>amlet3D SCHEMAT SIECI</span></div>
 <div id="capB" class="cap">przeciągnij i połóż · bez chmury · plik szyfrowany hasłem</div>
 <dialog id="dlg"></dialog>
@@ -258,8 +281,8 @@ dialog:has(.ptable){max-width:98vw}
 <div id="zoomBox"><button id="zSel" title="Zaznaczanie ramką (albo Shift + przeciągnięcie)">▭</button><button id="zOut" title="Pomniejsz">−</button><span id="zVal">100%</span><button id="zIn" title="Powiększ">+</button></div>
 <div id="tip" hidden role="status"></div>
 <div id="news" hidden role="status">
-<b>Co nowego w wersji 0.44 beta</b>
-<ul><li>Nowa grupa „Przełączniki przemysłowe”: gotowe switche na szynę DIN i 1U z portami RJ45 i SFP</li><li>„Zestawienie” pokazuje światłowody: ile włókien zajętych, wolnych, w rezerwie i uszkodzonych</li><li>Światłowody opisane w „? Pomoc” (starsze nowości są w opisie programu na stronie)</li><li>Tłumienie trasy światłowodu w dB (przycisk „📉 dB” przy pokazanej trasie)</li><li>Kolory włókien i tub: dwukliknij kabel i wybierz układ (A, B albo własny)</li><li>Kliknięcie włókna na rysunku krosowania albo w tabeli pokazuje jego trasę na schemacie</li><li>„💥 Co padnie po uszkodzeniu” (prawy przycisk na kablu): przerwane włókna i odcięte urządzenia</li></ul>
+<b>Co nowego w wersji 0.45 beta</b>
+<ul><li>Kliknięcie klocka wstawia go na planszę (przeciąganie działa jak dotąd)</li><li>Ekran startowy: kreator, przykłady albo rysowanie od zera</li><li>Wyszukiwarka rozumie zwykłe słowa, np. „wifi”, „komputer”, „telefon”</li><li>Program ostrzega, gdy adres IP wygląda na błędny</li><li>Rzadsze kable są pod przyciskiem „Więcej kabli”</li><li>Pomoc zaczyna się od „Pierwszy schemat w 4 krokach”</li><li>„Pokaz” na pustej planszy nie zostawia już przykładu w projekcie</li></ul>
 <p>Program nie łączy się z internetem. Masz kopię na dysku? Nowszą wersję sprawdzisz na <a href="https://pigulka.github.io/amlet3D-Schemat-sieci/" target="_blank" rel="noopener noreferrer">stronie programu</a>.</p>
 <button id="newsOk">OK, rozumiem</button>
 </div>
@@ -383,6 +406,21 @@ const ICONS={
  note:[p('M14 6H56L68 18V54H14Z','#fef9c3'),p('M56 6V18H68M22 24H52M22 33H60M22 42H46')]
 };
 /* biblioteka: nową kategorię lub urządzenie dodaje się tutaj */
+/* słowa potoczne do wyszukiwarki; klucz to ikona elementu */
+const SYN={router:'ruter',switch:'przełącznik sieciowy hub',ap:'access point wzmacniacz repeater mesh wifi',modem:'ont terminal światłowodowy',cloud:'chmura sieć operator dostawca',mycloud:'nas serwer',firewall:'zapora ogniowa utm',
+ pc:'komputer stacjonarny desktop',workstation:'komputer',laptop:'komputer notebook przenośny',server:'serwerownia host komputer',nas:'dysk sieciowy macierz rejestrator nvr',printer:'skaner urządzenie wielofunkcyjne',phone:'telefon smartfon mobilny',tablet:'ipad',tv:'telewizor telewizja monitor ekran',console:'gry pad',speaker:'audio',
+ converter:'przejściówka',odf:'kabel optyczny',mufa:'kabel spaw',rack:'rack stojak',patch:'panel krosowy gniazda lan',radiolink:'antena most',thand:'telefon krótkofalówka',
+ psu:'prąd ładowarka',ups:'prąd podtrzymanie awaryjne',battery:'bateria',switchboard:'prąd bezpieczniki skrzynka',genset:'generator',speakers:'kolumny audio',hifi:'muzyka',projector:'projektor ekran',decoder:'telewizja',dish:'talerz satelita',
+ intercom:'wideodomofon wejście',vacuum:'robot sprzątający',aircon:'klima klimatyzacja',camera:'monitoring kamerka ip',dome:'monitoring ip',doorbell:'dzwonek domofon',motion:'czujnik pir alarm',smoke:'czujnik alarm',contact:'czujnik okno drzwi',panel:'alarm',siren:'alarm sygnalizator',
+ hub:'home assistant bramka smart',sensor:'czujnik termometr temperatura',flood:'woda',plug:'wtyczka smart',bulb:'światło lampa oświetlenie',iot:'smart',zone:'pomieszczenie ramka obszar',note:'tekst opis komentarz'};
+const plainText=t=>String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ł/g,'l').replace(/\bwi[\s\-\u2010\u2011]?fi\b/g,'wifi').replace(/[\-\u2010\u2011]/g,'');
+const wordsOf=t=>plainText(t).split(/[\s/+()„”,.]+/).filter(Boolean);
+/* każde słowo musi pasować; krótkie słowa najpierw szukamy na początku wyrazów */
+function finder(q){
+ const toks=wordsOf(q),all=LIB.flatMap(([,items])=>items),idx=new Map(all.map(i=>[i,wordsOf(i[0]+' '+((i[1].startsWith('switch_')?SYN.switch:SYN[i[1]])||''))]));
+ const short=new Map(toks.map(t=>[t,t.length<4&&all.some(i=>idx.get(i).some(w=>w.startsWith(t)))]));
+ return i=>toks.every(t=>idx.get(i).some(w=>short.get(t)?w.startsWith(t):w.includes(t)));
+}
 const LIB=[
  ['Sieć',[['Router','router'],['Router Wi‑Fi','router',['wifi']],['Router GSM/LTE','router',['gsm']],['Router Wi‑Fi+GSM+BT','router',['wifi','gsm','bt']],['Switch','switch'],['Punkt dostępowy','ap',['wifi']],['Modem','modem'],['Firewall','firewall'],['Radiolinia','radiolink'],['Internet','cloud'],['Własna chmura','mycloud']]],
  ['Przełączniki przemysłowe',[['Switch DIN 4 RJ45 + 2 SFP','switch_d42',[],{rj45:4,sfp:2}],['Switch DIN 8 RJ45 + 4 SFP','switch_d84',[],{rj45:8,sfp:4}],['Switch DIN 8 RJ45 + 6 SFP','switch_d86',[],{rj45:8,sfp:6}],['Switch 1U 36 SFP','switch_sfp',[],{rj45:0,sfp:36}],['Switch 1U modułowy','switch_mod',[],{rj45:4,sfp:4}]]],
@@ -1196,6 +1234,7 @@ function drawLink(l){
   l.pts.forEach((q,s)=>el('circle',{cx:q.x,cy:q.y,r:6,fill:ACC,stroke:'#fff','stroke-width':2,'data-pt':s,'data-ui':1,style:'cursor:move'},g))}
  return g;
 }
+var startOff=false;
 function render(){
  layout();findVlans();findDups();multi=new Set(doc.nodes.filter(n=>multi.has(n.id)).map(n=>n.id));
  $('bDup').hidden=!dupList.length;$('bDup').textContent='⚠ Powtórzone IP: '+dupList.length;
@@ -1208,6 +1247,7 @@ function render(){
  $('world').setAttribute('transform',`translate(${view.x},${view.y}) scale(${view.k})`);
  $('showIp').checked=doc.showIp;$('showVlan').checked=doc.showVlan!==false;
  $('state').textContent=fileName+(dirty?' • niezapisane zmiany':'')+(key?' 🔒':'');
+ $('start').hidden=startOff||!!show||!!doc.plan||anyNodes()||innerWidth<760&&!$('news').hidden;
  if(!show)buildFx();
  drawPlan();
  drawSheets();
@@ -1290,19 +1330,30 @@ function addNode([name,icon,radios,preset],x,y){
  const n={id:uid(),icon,name:same?`${name} ${same+1}`:name,radios:[...(radios||[])],x:snap(x-40),y:snap(y-30),ip:'',mask:'',gw:'',mac:'',vlan:'',place:'',desc:''};
  if(icon==='rack'){n.units=12;n.x=snap(x-RW/2);n.y=snap(y-20)}
  presetPorts(n,preset);edit(()=>{doc.nodes.push(n);sel=n.id;dock(n)});
+ if(!isPlain(n)&&!doc.links.length&&doc.nodes.filter(m=>!isPlain(m)).length===2)tip('Teraz połącz urządzenia: przeciągnij niebieską kropkę na drugie urządzenie.');
+}
+function addAtCentre(item){
+ const b=board.getBoundingClientRect(),cx=(b.width/2-view.x)/view.k,cy=(b.height/2-view.y)/view.k;
+ /* pierwsze wolne miejsce po spirali wokół środka widoku */
+ let x=cx,y=cy;
+ for(let i=0;i<200;i++){const r=i&&Math.ceil((Math.sqrt(i+1)-1)/2),a=i*2.4;x=cx+Math.cos(a)*r*120;y=cy+Math.sin(a)*r*120;
+  if(!doc.nodes.some(n=>!isFrame(n)&&Math.abs(n.x+40-x)<100&&Math.abs(n.y+30-y)<100))break}
+ addNode(item,x,y);
 }
 function toWorld(e){const b=board.getBoundingClientRect();return{x:(e.clientX-b.left-view.x)/view.k,y:(e.clientY-b.top-view.y)/view.k}}
 for(const[cat,items]of LIB){
  const grid=h('div',{className:'grid'});
  for(const item of items){
-  const div=h('div',{className:'item',title:item[0]+' – przeciągnij na planszę'});
+  const div=h('div',{className:'item',title:item[0]+' – kliknij albo przeciągnij na planszę'});
   const s=el('svg',{viewBox:'-6 -20 92 82'},div);drawIcon(s,item[1]);drawRadios(s,item[2]||[]);
   div.append(item[0]);
   div.onpointerdown=e=>{e.preventDefault();
    const ghost=div.cloneNode(true);Object.assign(ghost.style,{position:'fixed',width:'86px',opacity:.8,pointerEvents:'none',zIndex:9});document.body.append(ghost);
    const move=ev=>{ghost.style.left=ev.clientX-43+'px';ghost.style.top=ev.clientY-30+'px'};move(e);
    const end=ev=>{removeEventListener('pointermove',move);removeEventListener('pointerup',end);removeEventListener('pointercancel',end);ghost.remove();
-    if(ev.type==='pointerup'&&document.elementFromPoint(ev.clientX,ev.clientY)?.closest('#board')){const q=toWorld(ev);addNode(item,q.x,q.y)}};
+    /* samo kliknięcie wstawia klocek na środek; drugi klik dwukliku pomijamy */
+    if(ev.type==='pointerup'&&Math.hypot(ev.clientX-e.clientX,ev.clientY-e.clientY)<6){if(ev.timeStamp-(div.last||-1e4)>450)addAtCentre(item);div.last=ev.timeStamp;return}
+    if(ev.type==='pointerup'&&document.elementFromPoint(ev.clientX,ev.clientY)?.closest('#board,#start')){const q=toWorld(ev);addNode(item,q.x,q.y)}};
    addEventListener('pointermove',move);addEventListener('pointerup',end);addEventListener('pointercancel',end)};
   grid.append(div);
  }
@@ -1325,10 +1376,9 @@ for(const[cat,items]of LIB){
   try{localStorage.setItem('amlet-panel',JSON.stringify(st))}catch(e){}
  }
  const find=h('input',{type:'search',id:'find',placeholder:'Szukaj elementu…',autocomplete:'off'}),none=h('div',{id:'noHit',hidden:true,textContent:'Nic nie znaleziono.'});
- const plain=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ł/g,'l').replace(/\u2011/g,'-').trim();
  bar.append(find);bar.after(none);
- find.oninput=()=>{const q=plain(find.value);let hits=0;pal.classList.toggle('searching',!!q);
-  for(const x of heads){let n=0;for(const it of x.nextElementSibling.children){const ok=!q||plain(it.title.split(' – ')[0]).includes(q);it.hidden=!ok;if(ok)n++}x.hidden=x.nextElementSibling.hidden=!n;hits+=n}
+ find.oninput=()=>{const q=find.value.trim(),fits=finder(q);let hits=0;pal.classList.toggle('searching',!!q);
+  heads.forEach((x,hi)=>{let n=0;[...x.nextElementSibling.children].forEach((it,i)=>{const ok=!q||fits(LIB[hi][1][i]);it.hidden=!ok;if(ok)n++});x.hidden=x.nextElementSibling.hidden=!n;hits+=n});
   none.hidden=!!hits};
  find.onkeydown=e=>{if(e.key==='Escape'){find.value='';find.oninput();find.blur()}};
  for(const x of heads)x.onclick=()=>{const k=x.textContent;st.closed=st.closed.includes(k)?st.closed.filter(c=>c!==k):[...st.closed,k];apply()};
@@ -1355,8 +1405,14 @@ let cable='';
   b.append(k?TYPES[k][0]:'Automatycznie');
   b.onclick=()=>{cable=k;for(const x of box.querySelectorAll('.line'))x.classList.toggle('on',x===b);
    const l=doc.links.find(x=>x.id===sel);if(l&&k)edit(()=>l.type=k)};
+  if(!['','eth','fiber','wifi','coax','usb','power'].includes(k))b.classList.add('more');
   box.append(b);
  }
+ const more=h('button',{type:'button',id:'cabMore',className:'line'}),K='amlet-cables';
+ const all=v=>{box.classList.toggle('all',v);more.textContent=v?'Mniej ▴':'Więcej kabli ▾';more.title=v?'Pokaż tylko najczęstsze':'Pokaż wszystkie rodzaje kabli i łączy'};
+ more.onclick=()=>{const v=!box.classList.contains('all');all(v);try{localStorage.setItem(K,v?'1':'0')}catch(e){}};
+ let v=false;try{v=localStorage.getItem(K)==='1'}catch(e){}
+ all(v);box.append(more);
 }
 
 /* ---------- mysz na planszy ---------- */
@@ -1495,8 +1551,8 @@ function swapDevice(n,[name,icon,radios,preset]){
 }
 async function pickSwap(n){
  const find=h('input',{placeholder:'Szukaj elementu…',autocomplete:'off'}),list=h('div',{className:'swap'});let chosen=null;
- const draw=()=>{const q=find.value.trim().toLowerCase();list.replaceChildren(...LIB.flatMap(([cat,items])=>{
-  const ok=items.filter(i=>!['zone','note','rack'].includes(i[1])&&i[0].toLowerCase().includes(q));if(!ok.length)return[];
+ const draw=()=>{const fits=finder(find.value);list.replaceChildren(...LIB.flatMap(([cat,items])=>{
+  const ok=items.filter(i=>!['zone','note','rack'].includes(i[1])&&fits(i));if(!ok.length)return[];
   return[h('h4',{textContent:cat}),h('div',{},...ok.map(item=>{const b=h('button',{type:'button',onclick:()=>{chosen=item;dlg.querySelector('button.primary').click()}});
    const svg=el('svg',{viewBox:'-6 -20 92 82'},b);drawIcon(svg,item[1]);drawRadios(svg,item[2]||[]);b.append(item[0]);return b}))]}))};
  find.oninput=draw;draw();
@@ -1698,7 +1754,9 @@ board.onpointerup=board.onpointercancel=e=>{
    const hit=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-pin]'),pa=d.pin!=null?String(+d.pin+1):'',pb=hit?String(+hit.dataset.pin+1):'';
    const a=node(d.from);
    const l={id:uid(),a:d.from,b:to.id,type:autoType(a,to),dir:'none',label:'',pa,pb,desc:'',pts:[]};
-   edit(()=>{doc.links.push(l);sel=l.id})}
+   edit(()=>{doc.links.push(l);sel=l.id});
+   const twin=doc.links.filter(x=>x.type===l.type&&(x.a===l.a&&x.b===l.b||x.a===l.b&&x.b===l.a)).length;
+   if(twin>1)tip('Między tymi urządzeniami jest już '+(twin-1)+' '+(twin===2?'takie połączenie':'takich połączeń')+'. Jeśli to pomyłka, kliknij „Cofnij”.')}
   return render();
  }
  if(d.mode==='move'&&d.moved){const ids=new Set(d.items.map(x=>x[0].id));for(const[m]of d.items)if(!ids.has(m.rack))dock(m)}
@@ -1726,7 +1784,19 @@ function fields(defs,obj){
   else input=h('input',{value:obj[k]||'',autocomplete:'off',spellcheck:false});
   get[k]=input;box.append(h('label',{textContent:text}),input);
  }
- return{box,apply:()=>{for(const k in get)obj[k]=get[k].value}};
+ return{box,get,apply:()=>{for(const k in get)obj[k]=get[k].value}};
+}
+/* podejrzany adres: tylko ostrzegamy, nazwy, DHCP i kilka adresów są w porządku */
+function badIp(v){
+ const toks=String(v||'').trim().split(/[\s,;]+/).filter(Boolean),many=toks.length>1;
+ const v4=t=>/^(\d{1,3}\.){3}\d{1,3}$/.test(t)&&t.split('.').every(x=>+x<256);
+ return toks.find(t=>{
+  const[a,m,extra]=t.split('/');if(extra!==undefined||m!==undefined&&!(/^\d+$/.test(m)&&+m<=(a.includes(':')?128:32)))return true;
+  if(/^[\d.]+$/.test(a))return!v4(a);
+  if(/^[\d.]+-[\d.]+$/.test(a)){const[x,y]=a.split('-');return!(v4(x)&&(v4(y)||/^\d+$/.test(y)&&+y<256))}
+  if(a.includes(':'))return!/^[0-9a-f:.]+(%\w+)?$/i.test(a);
+  return many?!/^(dhcp|auto|statyczny|stały|lan|wan)$/i.test(a)&&!a.includes('.'):!/^[\p{L}\d]([\p{L}\d._-]*[\p{L}\d])?$/u.test(a);
+ });
 }
 async function editNode(n){
  sel=n.id;render();
@@ -1739,7 +1809,12 @@ async function editNode(n){
  const pick=(list,v)=>{const x=h('select',{},...list.map(([k,t])=>h('option',{value:k,textContent:t})));x.value=v;return x};
  const tall=pick([1,2,3,4,5,6,7,8].map(k=>[k,k+'U']),n.rh||1),wide=pick([[1,'cała'],[2,'1/2'],[3,'1/3'],[4,'1/4']],n.rw||1);
  if(n.rack)f.box.append(h('label',{textContent:'Wysokość w szafie'}),tall,h('label',{textContent:'Szerokość w szafie'}),wide);
- const a=await modal(rack?'Szafa 19″':plain?'Opis':'Urządzenie',f.box,[['Usuń','del','danger'],...(plain?[]:[...(passes(n)&&fibCables(n).length>1?[[n.icon==='mufa'?'⇄ Spawy':'⇄ Przekrosowania','xc']]:[]),['⚙ Zaawansowana konfiguracja portów','adv']]),['Anuluj',null],['OK','ok','primary']]);
+ let warned=null;
+ const check=()=>{
+  for(const[k,t]of[['ip','Adres IP'],['gw','Brama']]){const v=f.get[k]?.value.trim(),bad=v&&v!==(n[k]||'')&&badIp(v);
+   if(bad&&warned!==k+v){warned=k+v;f.get[k].focus();return t+': „'+bad+'” nie wygląda na poprawny adres (np. 192.168.1.10). Popraw albo kliknij OK jeszcze raz, żeby zapisać mimo to.'}}
+  return''};
+ const a=await modal(rack?'Szafa 19″':plain?'Opis':'Urządzenie',f.box,[['Usuń','del','danger'],...(plain?[]:[...(passes(n)&&fibCables(n).length>1?[[n.icon==='mufa'?'⇄ Spawy':'⇄ Przekrosowania','xc']]:[]),['⚙ Zaawansowana konfiguracja portów','adv']]),['Anuluj',null],['OK','ok','primary',check]]);
  if(a==='ok'||a==='adv'||a==='xc')edit(()=>{f.apply();if(rack)n.units=+n.units;if(n.rack){if(+tall.value>1)n.rh=+tall.value;else delete n.rh;if(+wide.value>1)n.rw=+wide.value;else delete n.rw}if(!plain&&!n.rack){const k=+big.value;if(k===1)delete n.scale;else n.scale=k}if(!plain)n.radios=Object.keys(RADIOS).filter(id=>checks[id].checked)});
  if(a==='adv')return portList(n);
  if(a==='xc')return crossList(n);
@@ -1779,14 +1854,14 @@ async function save(){
  if(saving||dlg.open)return false;saving=true;
  try{
   if(!key&&!await newPassword())return false;
-  const snapshot=JSON.stringify(doc),text=await encrypt();
+  const snapshot=JSON.stringify(doc),text=await encrypt();let where='';
   if(window.showSaveFilePicker){
    try{
     if(!handle)handle=await showSaveFilePicker({suggestedName:fileName,types:[{description:'Schemat sieci',accept:{'application/octet-stream':['.schemat']}}]});
-    const w=await handle.createWritable();await w.write(text);await w.close();fileName=handle.name;
+    const w=await handle.createWritable();await w.write(text);await w.close();fileName=handle.name;where='Zapisano w pliku „'+fileName+'”.';
    }catch(e){if(e.name==='AbortError')return false;handle=null;download(new Blob([text]),fileName)}
   }else download(new Blob([text]),fileName);
-  dirty=snapshot!==JSON.stringify(doc);render();return true;
+  dirty=snapshot!==JSON.stringify(doc);render();tip(where||'Zapisano. Plik „'+fileName+'” jest w folderze Pobrane.');return true;
  }catch(e){await info('Nie zapisano',e.message);return false}
  finally{saving=false}
 }
@@ -1818,7 +1893,7 @@ async function openFile(file){
   }catch{msg='Błędne hasło albo uszkodzony plik.'}
  }
 }
-function reset(d){planEdit=false;trace=null;multi=new Set();draft.own=draft.asked=false;doc=d;assignPins();sel=null;undo=[];redo=[];dirty=false;key=salt=handle=null;fileName='siec.schemat';view={x:40,y:30,k:1};render()}
+function reset(d){startOff=false;planEdit=false;trace=null;multi=new Set();draft.own=draft.asked=false;doc=d;assignPins();sel=null;undo=[];redo=[];dirty=false;key=salt=handle=null;fileName='siec.schemat';view={x:40,y:30,k:1};render()}
 async function discardOk(){return!dirty||await modal('Niezapisane zmiany',h('p',{textContent:'Porzucić niezapisane zmiany?'}),[['Anuluj',null],['Porzuć','ok','primary']])}
 
 /* ---------- plan pomieszczeń w tle: obraz leży tylko w pamięci i w zaszyfrowanym pliku ---------- */
@@ -1908,7 +1983,7 @@ function exportSvg(){
 }
 const plainOk=()=>modal('Plik bez hasła',h('p',{textContent:'Ten eksport NIE jest szyfrowany. Każdy, kto dostanie plik, odczyta schemat i adresy.'}),[['Anuluj',null],['Eksportuj','ok','primary']]);
 async function png(){
- const x=exportSvg();if(!x||!await plainOk())return;
+ const x=exportSvg();if(!x)return info('PNG','Ten arkusz jest pusty. Najpierw dodaj urządzenia.');if(!await plainOk())return;
  const img=new Image();
  img.onload=()=>{const k=Math.min(2,8000/x.w,8000/x.h),cv=h('canvas',{width:x.w*k,height:x.h*k});cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);cv.toBlob(bl=>download(bl,'schemat.png'))};
  img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(x.s));
@@ -2006,8 +2081,11 @@ function plant(){
 /* ---------- pokaz: animacja nie zmienia schematu ---------- */
 const clamp=v=>Math.max(0,Math.min(1,v)),ease=v=>1-Math.pow(1-clamp(v),3);
 function along(P,f){const L=P.slice(1).map((q,i)=>Math.hypot(q.x-P[i].x,q.y-P[i].y));let d=f*L.reduce((a,b)=>a+b,0),i=0;while(i<L.length-1&&d>L[i])d-=L[i++];const k=L[i]?d/L[i]:0;return{i,x:P[i].x+(P[i+1].x-P[i].x)*k,y:P[i].y+(P[i+1].y-P[i].y)*k}}
+var demoBack=null;
 function startShow(manual){
- if(!doc.nodes.length){if(anyNodes())return info('Pokaz','Ten arkusz jest pusty. Przejdź na arkusz z urządzeniami.');plant()}
+ if(!doc.nodes.length){if(anyNodes())return info('Pokaz','Ten arkusz jest pusty. Przejdź na arkusz z urządzeniami.');
+  /* pusty projekt: pokaz na przykładzie, a potem powrót do tego, co było */
+  const back={doc,undo,redo,dirty,key,salt,handle,fileName,startOff,own:draft.own,asked:draft.asked,view:{...view}};plant();dirty=back.dirty;demoBack=back}
  trace=null;
  const old={view:{...view},sel,neon:document.body.classList.contains('neon')};sel=null;multi.clear();document.body.classList.add('show','neon');render();fxLive?.remove();fxDots=[];
  const b=bounds(),W=board.clientWidth,H=board.clientHeight,top=Math.min(innerWidth,innerHeight)*.11,bot=top*.65;
@@ -2046,6 +2124,7 @@ function startShow(manual){
 }
 function stopShow(){
  if(!show)return;cancelAnimationFrame(show.raf);show.fx.remove();view=show.old.view;sel=show.old.sel;document.body.classList.toggle('neon',show.old.neon);show=null;
+ if(demoBack){const b=demoBack;demoBack=null;({doc,undo,redo,dirty,key,salt,handle,fileName,startOff,view}=b);draft.own=b.own;draft.asked=b.asked;sel=null}
  document.body.classList.remove('show');$('zones').style.opacity='';render();
 }
 addEventListener('resize',()=>{if(show){stopShow();startShow()}});
@@ -2147,7 +2226,7 @@ $('bRedo').onclick=()=>step(redo,undo);
 $('bFit').onclick=fit;
 $('bList').onclick=list;
 $('bPng').onclick=png;
-$('bPrint').onclick=()=>window.print();
+$('bPrint').onclick=()=>doc.nodes.length||bounds()?window.print():info('Drukuj / PDF','Ten arkusz jest pusty. Najpierw dodaj urządzenia.');
 addEventListener('beforeprint',()=>{if(techStyle)return;const x=exportSvg();if(x){x.s.removeAttribute('width');x.s.removeAttribute('height');$('print').replaceChildren(x.s)}});
 addEventListener('afterprint',()=>$('print').replaceChildren());
 $('showVlan').onchange=e=>edit(()=>doc.showVlan=e.target.checked);
@@ -2175,9 +2254,9 @@ $('bPorts').onclick=()=>{const n=node(sel);if(n)portList(n)};
 $('bPath').onclick=()=>startTrace('path');$('bLoss').onclick=()=>lossView();
 $('bFail').onclick=()=>startTrace('fail');
 $('bTraceX').onclick=stopTrace;
+const HELP_START=['Kliknij na liście po lewej „Internet”, „Router Wi‑Fi” i „Laptop”. Trafią na planszę, ustaw je myszą.','Najedź na urządzenie i przeciągnij niebieską kropkę na drugie urządzenie. Powstanie połączenie.','Kliknij urządzenie dwa razy, żeby wpisać nazwę i adres IP.','Kliknij „Zapisz” i wymyśl hasło. Bez niego nie otworzysz pliku.'];
 const HELP_BASIC=[
- '„Plan”: rzut lub zdjęcie pomieszczeń w tle. Po wczytaniu przesuń obraz myszą, rozmiar zmień pomarańczowym kółkiem i kliknij „Gotowe”.',
- 'Przeciągnij element z listy po lewej na planszę. Szukaj po nazwie w polu nad listą.',
+ 'Kliknij element na liście po lewej (trafi na środek) albo przeciągnij go na planszę. Szukaj w polu nad listą, także zwykłymi słowami, np. „komputer” albo „telefon”.',
  'Połączenie: wybierz rodzaj kabla u góry i przeciągnij niebieską kropkę na drugie urządzenie.',
  'Dwuklik: edycja nazwy, adresu IP i opisu urządzenia albo łącza.',
  'Zaznaczoną linię wyginasz małymi punktami. Dwuklik na punkcie go usuwa.',
@@ -2188,6 +2267,7 @@ const HELP_BASIC=[
  'Wydruk: „Drukuj / PDF” albo „Wydruk techniczny” z tabelką (A4 lub A3).'
  ,'Wiele elementów: Shift + przeciągnięcie tła (albo przycisk ▭) rysuje ramkę, Shift + klik dodaje lub usuwa. Potem przesuwasz, powielasz (Ctrl+D) i usuwasz (Del) razem. Ctrl+A zaznacza wszystko.',
  'Czerwony wykrzyknik: ten sam adres IP ma więcej niż jedno urządzenie.',
+ '„Plan”: rzut lub zdjęcie pomieszczeń w tle. Po wczytaniu przesuń obraz myszą, rozmiar zmień pomarańczowym kółkiem i kliknij „Gotowe”.',
  'Arkusze (pod planszą): „+ arkusz” dodaje kolejny, kliknięcie aktywnego zmienia nazwę lub go usuwa. Połączenia działają w obrębie jednego arkusza.',
  'Nr kabla i długość wpisujesz po dwukliku na linii.',
  'Szafa 19″ (Zakład / telekom): przeciągnij ją na planszę, a potem upuszczaj na nią urządzenia. Układają się w miejscach U. Wysokość (1–8U) i szerokość (cała, 1/2, 1/3, 1/4) urządzenia zmienisz pomarańczowym kwadracikiem albo dwuklikiem. Dwuklik na szafie zmienia jej wysokość.',
@@ -2224,6 +2304,7 @@ $('bHelp').onclick=async()=>{
   h('p',{textContent:'amlet3D Schemat Sieci rysuje schematy sieci i instalacji. Działa w przeglądarce, niczego nie wysyła, a projekt zapisuje w Twoim pliku chronionym hasłem.'}),
   h('p',{},'Strona programu: ',h('a',{href:'https://pigulka.github.io/amlet3D-Schemat-sieci/',target:'_blank',rel:'noopener',textContent:'https://pigulka.github.io/amlet3D-Schemat-sieci/'}),' · kliknięcie w logo też ją otwiera.'),
   h('p',{},'Kanał YouTube: ',h('a',{href:'https://www.youtube.com/@amletka2',target:'_blank',rel:'noopener',textContent:'amlet3D – Elektronika i Software'})),
+  h('h3',{textContent:'Pierwszy schemat w 4 krokach'}),h('ol',{className:'help'},...HELP_START.map(t=>h('li',{textContent:t}))),h('p',{textContent:'Szybciej: „Kreator sieci” narysuje schemat za Ciebie.'}),
   h('h3',{textContent:'Obsługa'}),list(HELP_BASIC),
   h('h3',{textContent:'Światłowody'}),list(HELP_FIBRE),
   h('h3',{textContent:'Strona urządzenia i ping'}),list(HELP_PING));
@@ -2235,14 +2316,19 @@ render();
 requestAnimationFrame(loop);
 
 /* ---------- powiększanie i „co nowego” (bez łączenia z siecią) ---------- */
-const VER='0.44';
+const VER='0.45';
 function zoomBy(f){const b=board.getBoundingClientRect(),x=b.width/2,y=b.height/2,k=Math.min(3,Math.max(.2,view.k*f));view.x=x-(x-view.x)*k/view.k;view.y=y-(y-view.y)*k/view.k;view.k=k;render()}
 $('zIn').onclick=()=>zoomBy(1.25);$('zOut').onclick=()=>zoomBy(1/1.25);
 new MutationObserver(()=>$('zVal').textContent=Math.round(view.k*100)+'%').observe($('world'),{attributes:true,attributeFilter:['transform']});
 $('zVal').textContent=Math.round(view.k*100)+'%';
-$('newsOk').onclick=()=>{$('news').hidden=true;try{localStorage.setItem('amlet-ver',VER)}catch(e){}};
-try{$('news').hidden=localStorage.getItem('amlet-ver')===VER}catch(e){$('news').hidden=false}
-$('ver').onclick=()=>$('news').hidden=false;
+$('newsOk').onclick=()=>{$('news').hidden=true;try{localStorage.setItem('amlet-ver',VER)}catch(e){}render()};
+/* nowa osoba widzi ekran startowy, „Co nowego” pojawia się dopiero po aktualizacji */
+try{const v=localStorage.getItem('amlet-ver');$('news').hidden=!v||v===VER;if(!v)localStorage.setItem('amlet-ver',VER)}catch(e){}
+$('stWiz').onclick=()=>wizShow(true);$('stEx').onclick=()=>wizShow(true,true);
+$('stDraw').onclick=()=>{startOff=true;render();tip('Kliknij urządzenie na liście po lewej albo przeciągnij je na planszę.')};
+$('startMob').hidden=!matchMedia('(pointer:coarse) and (max-width:900px)').matches;
+render();
+$('ver').onclick=()=>{$('news').hidden=false;render()};
 initDraft();
 
 /* ---------- kreator sieci: odpowiedzi użytkownika -> gotowy schemat ---------- */
@@ -2269,7 +2355,7 @@ function wizType(t){
  if(wiz.type!==t){wiz.type=t;wiz.count={};wiz.conn={};wiz.vlan=false;wiz.firewall=t!=='dom';for(const[k,,,d,c]of WTYPES[t][2]){wiz.count[k]=d;wiz.conn[k]=c==='w'?'w':'k'}}
  wiz.step=2;wizDraw();
 }
-const wizNet=()=>{const v=wiz.net.trim();if(!v)return'';const m=/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})(\.[x0])?$/.exec(v);return m&&m.slice(1,4).every(x=>+x<=255)?m.slice(1,4).join('.'):null};
+const wizNet=()=>{const v=wiz.net.trim();if(!v)return'';const m=/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})(\.(?:x|\d{1,3}))?(?:\/\d{1,2})?$/.exec(v);return m&&m.slice(1,4).every(x=>+x<=255)?m.slice(1,4).join('.'):null};
 
 const wizTaken=()=>new Set(allSheets().flatMap(s=>s.nodes).flatMap(n=>String(n.ip||'').split(/[\s,;]+/).map(t=>t.split('/')[0])));
 /* jeśli ta sieć jest już użyta na którymś arkuszu, zaproponuj następną wolną */
@@ -2401,7 +2487,7 @@ function wizDraw(){
   const net=h('input',{value:wiz.net,placeholder:'np. 192.168.1',spellcheck:false});net.oninput=()=>wiz.net=net.value;
   const check=(key,text)=>{const c=h('input',{type:'checkbox',checked:wiz[key]});c.onchange=()=>wiz[key]=c.checked;return h('label',{},c,' '+text)};
   const wan=h('select',{},h('option',{value:'fiber',textContent:'światłowód'}),h('option',{value:'eth',textContent:'kabel Ethernet'}),h('option',{value:'gsm',textContent:'GSM/LTE'}),h('option',{value:'mw',textContent:'radiolinia'}));wan.value=wiz.wan;wan.onchange=()=>wiz.wan=wan.value;
-  body=h('div',{className:'wopt'},h('label',{textContent:'Adres sieci (puste = bez adresów)'}),net,h('label',{textContent:'Internet przychodzi przez'}),wan,check('firewall','dodaj firewall'));
+  body=h('div',{className:'wopt'},h('label',{textContent:'Adres sieci: trzy pierwsze liczby, np. 192.168.1 (puste = bez adresów)'}),net,h('label',{textContent:'Internet przychodzi przez'}),wan,check('firewall','dodaj firewall'));
   if(wiz.type!=='dom')body.append(check('vlan','podziel na VLAN (10 komputery, 20 serwery, 30 monitory, 40 kamery, 50 automatyka)'));
   if(wiz.type==='zaklad'){const n=h('input',{type:'number',min:1,max:8,value:wiz.halls});n.onchange=()=>{wiz.halls=Math.min(8,Math.max(1,+n.value|0));n.value=wiz.halls};body.append(h('label',{textContent:'Liczba hal (światłowodem)'}),n)}
   body.append(h('p',{textContent:allSheets()[doc.sheets?doc.cur:0].nodes.length?'Schemat powstanie na nowym arkuszu, więc nic, co już narysowałeś, się nie zmieni.':'Schemat powstanie na bieżącym arkuszu. Potem możesz go dowolnie poprawiać.'}));

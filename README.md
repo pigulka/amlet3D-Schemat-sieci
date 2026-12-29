@@ -1,8 +1,20 @@
-# amlet3D Schemat Sieci (0.44 beta)
+# amlet3D Schemat Sieci (0.45 beta)
 
 Program w jednym pliku HTML do rysowania schematów sieci domowej i zakładowej.
 
 ![Podgląd](podglad.jpg)
+
+## Co nowego w 0.45 beta
+
+- Kliknięcie klocka wstawia go na planszę; przeciąganie działa jak dotąd.
+- Ekran startowy na pustej planszy: kreator, przykłady albo rysowanie od zera.
+- Wyszukiwarka rozumie zwykłe słowa, np. „wifi”, „komputer”, „telefon”, „przełącznik”.
+- Ostrzeżenie przy adresie IP, który wygląda na błędny (można go mimo to zapisać).
+- Rzadsze kable pod przyciskiem „Więcej kabli”, podpowiedzi przy łączeniu, komunikat po zapisie.
+- Komunikaty na pustej planszy przy PNG i wydruku; kreator przyjmuje też pełny adres, np. 192.168.1.1.
+- Wersja mobilna: przycisk „☰ Menu” ze wszystkimi poleceniami.
+- Pomoc zaczyna się od „Pierwszy schemat w 4 krokach”.
+- Poprawka: „Pokaz” na pustej planszy nie zostawia już przykładu w projekcie.
 
 ## Co nowego w 0.44 beta
 
@@ -224,7 +236,7 @@ Program w jednym pliku HTML do rysowania schematów sieci domowej i zakładowej.
 
 ## Możliwości
 
-- Przeciągnij i połóż, edycja po dwukliku
+- Kliknij klocek albo przeciągnij go na planszę, edycja po dwukliku
 - Urządzenia sieciowe, komputery, kamery, czujki, IoT, telekomunikacja (PDH, SDH, radiolinia)
 - Ethernet, światłowód, RS-232, RS-422, RS-485, USB, LPT, Wi-Fi, E1, STM-1 i inne łącza, ze strzałkami kierunku
 - Zestawienie urządzeń i połączeń, eksport PNG, CSV, druk / PDF
