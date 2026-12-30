@@ -1,8 +1,15 @@
-# amlet3D Schemat Sieci (0.59 beta)
+# amlet3D Schemat Sieci (0.60 beta)
 
 Program w jednym pliku HTML do rysowania schematów sieci domowej i zakładowej.
 
 ![Podgląd](podglad.jpg)
+
+## Co nowego w 0.60 beta
+
+- Kable RTV: konsola, odtwarzacz i dekoder łączą się z TV kablem wideo, głośniki kablem audio, a antena koncentrykiem
+- „Co padnie po awarii” rozumie listwy i UPS: pokazuje, co gaśnie, a co działa dalej z akumulatora
+- Wydruk techniczny ma osobne oznaczenia kabli wideo, audio i uziemienia, a opisy kabli nie są zasłonięte
+- Wyszukiwarka zna więcej słów, np. „listwa”, „falownik”, „klawiatura” i „kasa”
 
 ## Co nowego w 0.59 beta
 
