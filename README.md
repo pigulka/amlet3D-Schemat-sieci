@@ -1,8 +1,17 @@
-# amlet3D Schemat Sieci (0.50 beta)
+# amlet3D Schemat Sieci (0.51 beta)
 
 Program w jednym pliku HTML do rysowania schematów sieci domowej i zakładowej.
 
 ![Podgląd](podglad.jpg)
+
+## Co nowego w 0.51 beta
+
+- Kilka zaznaczonych urządzeń: „Połącz zaznaczone z…” kładzie od razu kable od wszystkich do jednego switcha.
+- „Zmień zaznaczone…”: wspólny VLAN, lokalizacja, maska, brama i kolejne adresy IP (zajęte są omijane).
+- Kopie dostają nowe numery w nazwach, np. „PC 4” → „PC 19”, „Switch pracownia” → „Switch pracownia 2”.
+- „Ułóż od nowa” zachowuje kolejność numerów (wersja PC).
+- „Inny arkusz…”: kabel do urządzenia na innym arkuszu. „Droga do Internetu” i „Co padnie po awarii” liczą się przez połączone arkusze.
+- Kreator i przykład „Szkoła”. Nowe klocki: tablica interaktywna i telefon IP. Wyszukiwarka zna m.in. „ksero”, „sala” i „pracownia”.
 
 ## Co nowego w 0.50 beta
 
