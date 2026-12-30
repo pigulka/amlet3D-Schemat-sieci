@@ -1,8 +1,15 @@
-# amlet3D Schemat Sieci (0.55 beta)
+# amlet3D Schemat Sieci (0.56 beta)
 
 Program w jednym pliku HTML do rysowania schematów sieci domowej i zakładowej.
 
 ![Podgląd](podglad.jpg)
+
+## Co nowego w 0.56 beta
+
+- Wiele spawów i przekrosowań naraz: „Wpisz liczbami” → „Dodaj zakres”, np. włókna 2–31 na 3–32.
+- Kontrola spawów: rysunek wypisuje włókna, które po drugiej stronie mają inny numer, i włókna bez pary.
+- „Połącz prosto (1 → 1)” naprawia zmienione numery jednym kliknięciem. Można to cofnąć.
+- Trasa włókna i tabela włókien pokazują przerwę w mufie („brak pary”).
 
 ## Co nowego w 0.55 beta
 
