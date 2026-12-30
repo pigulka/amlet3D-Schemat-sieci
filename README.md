@@ -1,8 +1,16 @@
-# amlet3D Schemat Sieci (0.47 beta)
+# amlet3D Schemat Sieci (0.48 beta)
 
 Program w jednym pliku HTML do rysowania schematów sieci domowej i zakładowej.
 
 ![Podgląd](podglad.jpg)
+
+## Co nowego w 0.48 beta
+
+- Przełącznice światłowodowe i mufy łączą się automatycznie światłowodem.
+- Ostrzeżenie, gdy dwa patchcordy są w jednym porcie przełącznicy, także przy pokazywaniu trasy.
+- Ostrzeżenie, gdy zmniejszasz liczbę włókien w kablu, a wyższe numery są zajęte.
+- Rysunek krosowania i spawów na telefonie ma większe wiersze.
+- Wyszukiwarka zna słowa „włókno”, „krosowanie”, „mufy” i „ODF”.
 
 ## Co nowego w 0.47 beta
 
