@@ -1,8 +1,12 @@
-# amlet3D Schemat Sieci (0.58 beta)
+# amlet3D Schemat Sieci (0.59 beta)
 
 Program w jednym pliku HTML do rysowania schematów sieci domowej i zakładowej.
 
 ![Podgląd](podglad.jpg)
+
+## Co nowego w 0.59 beta
+
+- Nowa grupa „Routery” z dwunastoma klockami. Nowe: mesh, dla graczy, VPN, Dual‑WAN, brzegowy (Edge), operatorski (szkieletowy), przemysłowy i wirtualny.
 
 ## Co nowego w 0.58 beta
 
