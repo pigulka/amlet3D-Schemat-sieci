@@ -1,8 +1,13 @@
-# amlet3D Schemat Sieci (0.51 beta)
+# amlet3D Schemat Sieci (0.52 beta)
 
 Program w jednym pliku HTML do rysowania schematów sieci domowej i zakładowej.
 
 ![Podgląd](podglad.jpg)
+
+## Co nowego w 0.52 beta
+
+- „Kopia zapasowa”: osobny plik z datą i godziną w nazwie, chroniony tym samym hasłem. Główny plik zostaje bez zmian. Kopię otwiera się przyciskiem „Otwórz”.
+- Po dodaniu klocka z listy skróty (np. Ctrl+A) działają od razu na planszy, a nie w polu wyszukiwania.
 
 ## Co nowego w 0.51 beta
 
