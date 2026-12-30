@@ -1,8 +1,15 @@
-# amlet3D Schemat Sieci (0.49 beta)
+# amlet3D Schemat Sieci (0.50 beta)
 
 Program w jednym pliku HTML do rysowania schematów sieci domowej i zakładowej.
 
 ![Podgląd](podglad.jpg)
+
+## Co nowego w 0.50 beta
+
+- Program sprawdzony także w Firefoksie i w silniku przeglądarki Safari (WebKit).
+- Wydruk techniczny w Firefoksie i Safari nie ma już pustej kartki między rysunkiem a listą.
+- „Drukuj / PDF” w Firefoksie: rysunek mieści się na jednej stronie.
+- Gładzik: przesuwanie palcami w bok nie zmienia powiększenia planszy.
 
 ## Co nowego w 0.49 beta
 
@@ -263,7 +270,7 @@ Program w jednym pliku HTML do rysowania schematów sieci domowej i zakładowej.
 
 **Online:** https://pigulka.github.io/amlet3D-Schemat-sieci/
 
-**Offline:** pobierz [ZIP](pobierz/amlet3D-Schemat-Sieci.zip), rozpakuj i otwórz `Schemat-sieci.html` w Chrome albo Edge. Nie wymaga instalacji ani internetu.
+**Offline:** pobierz [ZIP](pobierz/amlet3D-Schemat-Sieci.zip), rozpakuj i otwórz `Schemat-sieci.html` w Chrome, Edge, Firefoksie albo Safari. Nie wymaga instalacji ani internetu.
 
 ## Możliwości
 
