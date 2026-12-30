@@ -1,8 +1,15 @@
-# amlet3D Schemat Sieci (0.57 beta)
+# amlet3D Schemat Sieci (0.58 beta)
 
 Program w jednym pliku HTML do rysowania schematów sieci domowej i zakładowej.
 
 ![Podgląd](podglad.jpg)
+
+## Co nowego w 0.58 beta
+
+- Nowe klocki: mysz, gniazdko 230 V i uziemienie. Rejestrator, monitor i kamera obrotowa (PTZ) mają własne rysunki.
+- Nowe kable: wideo (HDMI/VGA), audio i uziemienie. Program dobiera je sam, np. monitor łączy z rejestratorem kablem wideo.
+- Rejestrator ma gotowe porty: PoE 1–8, LAN, HDMI, VGA, USB, audio, 230 V i uziemienie.
+- Nowy przykład „Monitoring: kable i porty”.
 
 ## Co nowego w 0.57 beta
 
