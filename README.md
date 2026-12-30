@@ -1,8 +1,17 @@
-# amlet3D Schemat Sieci (0.54 beta)
+# amlet3D Schemat Sieci (0.55 beta)
 
 Program w jednym pliku HTML do rysowania schematów sieci domowej i zakładowej.
 
 ![Podgląd](podglad.jpg)
+
+## Co nowego w 0.55 beta
+
+- Kabel da się poprowadzić także między urządzeniami, które stoją tuż obok siebie. Wcześniej kabel mógł nie powstać.
+- „Co padnie po awarii” działa też dla zasilania: UPS-a, zasilacza, rozdzielni. Urządzenie z drugim źródłem zasilania zostaje włączone.
+- Gdy brakuje drogi do Internetu, program podpowiada, która część sieci jest odcięta.
+- Ostrzeżenie przy kablu Ethernet dłuższym niż 100 m. Pola włókien widać tylko przy światłowodzie.
+- Telefon i router GSM łączą się z Internetem przez GSM/LTE.
+- Nowe klocki: rejestrator (NVR), kamera obrotowa (PTZ), monitor. Wyszukiwarka zna m.in. „cctv”, „kamera zewnętrzna”, „injector” i „zasilanie awaryjne”.
 
 ## Co nowego w 0.54 beta
 
