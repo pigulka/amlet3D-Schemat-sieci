@@ -1,8 +1,18 @@
-# amlet3D Schemat Sieci (0.60 beta)
+# amlet3D Schemat Sieci (0.61 beta)
 
 Program w jednym pliku HTML do rysowania schematów sieci domowej i zakładowej.
 
 ![Podgląd](podglad.jpg)
+
+## Co nowego w 0.61 beta
+
+- Nowe klocki: „Zamek na kartę” i „Terminal płatniczy”, np. do hotelu i sklepu
+- Kopia pięter: pokoje 101, 102… dostają na nowym arkuszu numery 201, 202…
+- „Ułóż od nowa” trzyma razem urządzenia z jednego pokoju (PC)
+- Wklejona grupa staje obok, a nie na wierzchu starej
+- Kamera przeciągnięta z rejestratora trafia zawsze do portu PoE, nawet gdy złapiesz port USB
+- Wyszukiwarka zna słowa z hotelu, np. „zamek”, „recepcja” i „nagłośnienie”
+- Wersja mobilna: duża sieć otwiera się na telefonie czytelnie, od Internetu. Całość pokazuje przycisk ▭
 
 ## Co nowego w 0.60 beta
 
